@@ -1,9 +1,12 @@
 import HeroSection from './sections/HeroSection'
 import MarqueeSection from './sections/MarqueeSection'
 import AboutSection from './sections/AboutSection'
-import ServicesSection from './sections/ServicesSection'
+import WhatILikeBuildingSection from './sections/WhatILikeBuildingSection'
+import SkillsSection from './sections/SkillsSection'
 import ProjectsSection from './sections/ProjectsSection'
-import FooterSection from './sections/FooterSection'
+import DSASection from './sections/DSASection'
+import EngineeringMindsetSection from './sections/EngineeringMindsetSection'
+import ContactSection from './sections/ContactSection'
 
 export default function App() {
   return (
@@ -11,9 +14,12 @@ export default function App() {
       <HeroSection />
       <MarqueeSection />
       <AboutSection />
-      <ServicesSection />
+      <WhatILikeBuildingSection />
+      <SkillsSection />
       <ProjectsSection />
-      <FooterSection />
+      <DSASection />
+      <EngineeringMindsetSection />
+      <ContactSection />
     </div>
   )
 }

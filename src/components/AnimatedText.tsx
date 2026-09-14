@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import type { MotionValue, CSSProperties } from 'framer-motion'
+import type { MotionValue } from 'framer-motion'
+import type { CSSProperties } from 'react'
 
 interface AnimatedTextProps {
   text: string
