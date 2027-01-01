@@ -81,7 +81,7 @@ export default function MarqueeSection() {
     <section
       ref={sectionRef}
       className="py-16 sm:py-20 md:py-28 overflow-hidden"
-      style={{ backgroundColor: '#0c0c0c' }}
+      style={{ backgroundColor: 'rgba(12,12,12,0.5)', backdropFilter: 'blur(6px)' }}
       aria-label="Technologies and interests"
     >
       {/* Subtle top separator */}

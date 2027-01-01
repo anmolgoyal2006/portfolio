@@ -24,8 +24,8 @@ const SKILL_GROUPS: SkillGroup[] = [
     items: ['React', 'Next.js', 'Tailwind CSS'],
   },
   {
-    label: 'AI & Search',
-    items: ['Gemini', 'RAG', 'Embeddings', 'Semantic Search'],
+    label: 'AI & Computer Vision',
+    items: ['Gemini', 'RAG', 'Embeddings', 'YOLOv8', 'OSNet', 'ArcFace', 'KPR'],
   },
   {
     label: 'Testing & DevOps',
@@ -39,7 +39,8 @@ export default function SkillsSection() {
       id="skills"
       className="py-24 sm:py-32 md:py-40 px-6 md:px-10"
       style={{
-        backgroundColor: '#0f1518',
+        backgroundColor: 'rgba(15,21,24,0.5)',
+        backdropFilter: 'blur(6px)',
         borderTop: '1px solid rgba(215,226,234,0.06)',
         borderBottom: '1px solid rgba(215,226,234,0.06)',
       }}
@@ -98,7 +99,7 @@ export default function SkillsSection() {
         {/* Footnote */}
         <FadeIn delay={0.5} y={12}>
           <p className="text-center text-[#D7E2EA]/25 text-xs mt-10 sm:mt-14 font-light tracking-wide">
-            Applied across StudentAI, Cricket Clash and Sahara
+            Applied across StudentAI, TRACE, Cricket Clash and Sahara
           </p>
         </FadeIn>
       </div>

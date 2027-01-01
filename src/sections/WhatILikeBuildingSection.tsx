@@ -44,7 +44,7 @@ export default function WhatILikeBuildingSection() {
     <section
       id="building"
       className="py-24 sm:py-32 md:py-40 px-6 md:px-10"
-      style={{ backgroundColor: '#0c0c0c' }}
+      style={{ backgroundColor: 'rgba(12,12,12,0.5)', backdropFilter: 'blur(6px)' }}
       aria-labelledby="building-heading"
     >
       <div className="max-w-6xl mx-auto">

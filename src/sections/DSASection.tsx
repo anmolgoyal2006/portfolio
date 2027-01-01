@@ -127,7 +127,7 @@ export default function DSASection() {
       ref={sectionRef}
       id="dsa"
       className="relative py-24 sm:py-32 md:py-40 px-6 md:px-10 overflow-hidden"
-      style={{ backgroundColor: '#0c0c0c' }}
+      style={{ backgroundColor: 'rgba(12,12,12,0.5)', backdropFilter: 'blur(6px)' }}
       aria-labelledby="dsa-heading"
     >
       {/* Parallax constellation */}

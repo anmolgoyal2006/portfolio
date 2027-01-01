@@ -59,7 +59,8 @@ export default function EngineeringMindsetSection() {
       id="mindset"
       className="py-24 sm:py-32 md:py-40 px-6 md:px-10"
       style={{
-        backgroundColor: '#0f1518',
+        backgroundColor: 'rgba(15,21,24,0.5)',
+        backdropFilter: 'blur(6px)',
         borderTop: '1px solid rgba(215,226,234,0.06)',
       }}
       aria-labelledby="mindset-heading"

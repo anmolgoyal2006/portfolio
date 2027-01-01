@@ -40,8 +40,8 @@ export default function PrimaryButton({
         focus-visible:outline-2 focus-visible:outline-white/60 focus-visible:outline-offset-3
         ${className}`}
       style={{
-        background: 'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)',
-        boxShadow: '0px 4px 4px rgba(181,1,167,0.2), inset 4px 4px 12px #7721B1',
+        background: 'linear-gradient(123deg, #273f87 7%, #4e67c8 48%, #7446ba 100%)',
+        boxShadow: '0 6px 24px rgba(68,136,255,0.2), inset 0 1px 0 rgba(255,255,255,0.2)',
         outline: '1.5px solid rgba(255,255,255,0.25)',
         outlineOffset: '-2px',
         ...style,

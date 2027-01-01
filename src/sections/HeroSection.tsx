@@ -12,76 +12,6 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ]
 
-/* ── Subtle system-nodes SVG background ───────────────────────── */
-function SystemGraph() {
-  // Static nodes + edges — purely decorative, aria-hidden
-  const nodes = [
-    { cx: '12%', cy: '22%' },
-    { cx: '28%', cy: '14%' },
-    { cx: '72%', cy: '18%' },
-    { cx: '88%', cy: '28%' },
-    { cx: '8%',  cy: '68%' },
-    { cx: '22%', cy: '78%' },
-    { cx: '78%', cy: '72%' },
-    { cx: '92%', cy: '62%' },
-    { cx: '50%', cy: '8%'  },
-    { cx: '50%', cy: '92%' },
-  ]
-  const edges = [
-    [0, 1], [1, 8], [8, 2], [2, 3],
-    [0, 4], [4, 5], [5, 9], [9, 6],
-    [6, 7], [7, 3], [1, 2], [4, 5],
-  ]
-
-  return (
-    <svg
-      className="absolute inset-0 w-full h-full pointer-events-none select-none"
-      aria-hidden="true"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <defs>
-        <radialGradient id="nodeFade" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#8ba7b8" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#8ba7b8" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      {/* Edges */}
-      {edges.map(([a, b], i) => (
-        <motion.line
-          key={i}
-          x1={nodes[a].cx} y1={nodes[a].cy}
-          x2={nodes[b].cx} y2={nodes[b].cy}
-          stroke="rgba(139,167,184,0.12)"
-          strokeWidth="1"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ delay: 0.8 + i * 0.06, duration: 1.2, ease: 'easeOut' }}
-        />
-      ))}
-      {/* Nodes */}
-      {nodes.map((n, i) => (
-        <motion.circle
-          key={i}
-          cx={n.cx} cy={n.cy}
-          r="3"
-          fill="rgba(139,167,184,0.4)"
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.7 + i * 0.07, duration: 0.5, ease: 'easeOut' }}
-        />
-      ))}
-      {/* Pulsing highlight on one node */}
-      <motion.circle
-        cx={nodes[8].cx} cy={nodes[8].cy}
-        r="6"
-        fill="url(#nodeFade)"
-        animate={{ r: [6, 14, 6], opacity: [0.6, 0.15, 0.6] }}
-        transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut', delay: 2 }}
-      />
-    </svg>
-  )
-}
-
 /* ── Scroll indicator ──────────────────────────────────────────── */
 function ScrollCue() {
   return (
@@ -236,13 +166,9 @@ export default function HeroSection() {
         id="hero"
         ref={sectionRef}
         className="relative min-h-screen flex flex-col justify-center overflow-hidden"
-        style={{ backgroundColor: '#0c0c0c', paddingTop: '4rem' }}
+        style={{ backgroundColor: 'rgba(12,12,12,0.45)', paddingTop: '4rem', backdropFilter: 'blur(6px)' }}
         aria-label="Introduction"
       >
-        {/* Decorative system graph */}
-        <div className="absolute inset-0 opacity-60" aria-hidden="true">
-          <SystemGraph />
-        </div>
 
         {/* Radial glow — top centre */}
         <div
@@ -263,12 +189,11 @@ export default function HeroSection() {
           </FadeIn>
 
           {/* Display heading */}
-          <div className="overflow-hidden mb-5 sm:mb-7">
+          <div className="mb-5 sm:mb-7" style={{ overflowX: 'clip', overflowY: 'visible' }}>
             <FadeIn delay={0.12} y={60} duration={0.8}>
               <h1
-                className="hero-heading font-black uppercase tracking-tight leading-[0.92]
-                           whitespace-nowrap"
-                style={{ fontSize: 'clamp(13vw, 15vw, 200px)' }}
+                className="hero-heading font-black uppercase tracking-tight leading-[0.95]"
+                style={{ fontSize: 'clamp(10vw, 12vw, 160px)', paddingBottom: '0.05em' }}
               >
                 Hi, I&apos;m Anmol.
               </h1>
@@ -297,7 +222,7 @@ export default function HeroSection() {
                 Contact Me
               </OutlineButton>
               <OutlineButton
-                href="https://github.com/anmolxgoyal"
+                href="https://github.com/anmolgoyal2006"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
@@ -312,7 +237,7 @@ export default function HeroSection() {
             <div className="flex flex-wrap gap-x-10 gap-y-3 mt-12 sm:mt-14">
               {[
                 { value: '600+', label: 'LeetCode problems' },
-                { value: '3', label: 'Full-stack projects' },
+                { value: '4', label: 'Featured projects' },
                 { value: '8.84', label: 'CGPA at PEC' },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col gap-0.5">

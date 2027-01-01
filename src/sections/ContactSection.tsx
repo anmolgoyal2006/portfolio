@@ -12,7 +12,7 @@ interface SocialLink {
 const SOCIAL_LINKS: SocialLink[] = [
   {
     label: 'GitHub',
-    href: 'https://github.com/anmolxgoyal',
+    href: 'https://github.com/anmolgoyal2006',
     description: 'Source code and projects',
   },
   {
@@ -27,7 +27,7 @@ const SOCIAL_LINKS: SocialLink[] = [
   },
 ]
 
-const EMAIL = 'anmol@example.com'   // placeholder — update with real email
+const EMAIL = 'anmolgoyal1974@gmail.com'
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false)
@@ -49,7 +49,7 @@ export default function ContactSection() {
       <section
         id="contact"
         className="py-24 sm:py-32 md:py-40 px-6 md:px-10 relative overflow-hidden"
-        style={{ backgroundColor: '#0c0c0c' }}
+        style={{ backgroundColor: 'rgba(12,12,12,0.5)', backdropFilter: 'blur(6px)' }}
         aria-labelledby="contact-heading"
       >
         {/* Ambient glow */}
@@ -163,7 +163,8 @@ export default function ContactSection() {
       <footer
         className="px-6 md:px-10 py-10 sm:py-12"
         style={{
-          backgroundColor: '#0c0c0c',
+          backgroundColor: 'rgba(12,12,12,0.5)',
+          backdropFilter: 'blur(6px)',
           borderTop: '1px solid rgba(215,226,234,0.07)',
         }}
         role="contentinfo"

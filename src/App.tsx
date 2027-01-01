@@ -7,19 +7,30 @@ import ProjectsSection from './sections/ProjectsSection'
 import DSASection from './sections/DSASection'
 import EngineeringMindsetSection from './sections/EngineeringMindsetSection'
 import ContactSection from './sections/ContactSection'
+import { lazy, Suspense } from 'react'
+import { MotionConfig } from 'framer-motion'
+
+const Scene = lazy(() => import('./three/Scene'))
 
 export default function App() {
   return (
-    <div style={{ overflowX: 'clip', backgroundColor: '#0c0c0c' }}>
-      <HeroSection />
-      <MarqueeSection />
-      <AboutSection />
-      <WhatILikeBuildingSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <DSASection />
-      <EngineeringMindsetSection />
-      <ContactSection />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div style={{ overflowX: 'clip', backgroundColor: 'transparent' }}>
+        <Suspense fallback={<div className="fixed inset-0 z-0 bg-[#0c0c0c]" aria-hidden="true" />}>
+          <Scene />
+        </Suspense>
+        <div className="relative z-10">
+          <HeroSection />
+          <MarqueeSection />
+          <AboutSection />
+          <WhatILikeBuildingSection />
+          <SkillsSection />
+          <ProjectsSection />
+          <DSASection />
+          <EngineeringMindsetSection />
+          <ContactSection />
+        </div>
+      </div>
+    </MotionConfig>
   )
 }
