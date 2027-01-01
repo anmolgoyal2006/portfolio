@@ -1,341 +1,238 @@
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import { ArrowUpRight, ChevronDown } from 'lucide-react'
-import FadeIn from '../components/FadeIn'
-import PrimaryButton from '../components/PrimaryButton'
-import OutlineButton from '../components/OutlineButton'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowDown, FileText, Code2, Mail } from 'lucide-react'
+import { GithubIcon, LinkedinIcon } from '../components/BrandIcons'
+import { PROFILE } from '../data/portfolioData'
+import { useTheme } from '../context/useTheme'
 
-/* ── Nav links ─────────────────────────────────────────────────── */
-const NAV_LINKS = [
-  { label: 'About', href: '#about', id: 'about' },
-  { label: 'Skills', href: '#skills', id: 'skills' },
-  { label: 'Projects', href: '#projects', id: 'projects' },
-  { label: 'Contact', href: '#contact', id: 'contact' },
+const HeroScene = lazy(() => import('../three/HeroScene'))
+
+const FIRST_LETTERS = [
+  { char: 'A', color: '#7C3AED' },
+  { char: 'N', color: '#2563EB' },
+  { char: 'M', color: '#10B981' },
+  { char: 'O', color: '#F59E0B' },
+  { char: 'L', color: '#38BDF8' },
 ]
 
-/* ── Scroll indicator (never overlaps hero content) ────────────── */
-function ScrollCue() {
-  return (
-    <motion.a
-      href="#about"
-      className="inline-flex flex-col items-center gap-1.5 text-ink-soft hover:text-ink transition-colors duration-200"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.9, duration: 0.7 }}
-      aria-label="Scroll to About section"
-      style={{ color: '#94A3B8' }}
-    >
-      <span className="text-[11px] uppercase tracking-[0.22em] font-medium">Scroll</span>
-      <motion.span
-        animate={{ y: [0, 4, 0] }}
-        transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-      >
-        <ChevronDown className="h-4 w-4" strokeWidth={1.75} style={{ color: '#3B82F6' }} />
-      </motion.span>
-    </motion.a>
-  )
+const LAST_LETTERS = [
+  { char: 'G', color: '#F43F5E' },
+  { char: 'O', color: '#F97316' },
+  { char: 'Y', color: '#FACC15' },
+  { char: 'A', color: '#60A5FA' },
+  { char: 'L', color: '#A78BFA' },
+]
+
+interface HeroSectionProps {
+  onOpenResume: () => void
 }
 
-/* ── Navbar with scroll-aware background & active link ─────────── */
-function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [activeId, setActiveId] = useState('')
+export default function HeroSection({ onOpenResume }: HeroSectionProps) {
+  const { isDark } = useTheme()
+  const [roleIdx, setRoleIdx] = useState(0)
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 36)
-      const scrollPos = window.scrollY + 180
-      let current = ''
-      for (const link of NAV_LINKS) {
-        const el = document.getElementById(link.id)
-        if (el && el.offsetTop <= scrollPos) {
-          current = link.id
-        }
-      }
-      setActiveId(current)
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const id = window.setInterval(() => {
+      setRoleIdx((i) => (i + 1) % PROFILE.roles.length)
+    }, 2600)
+    return () => window.clearInterval(id)
   }, [])
 
   return (
-    <motion.header
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-      style={{
-        background: scrolled
-          ? 'rgba(8, 11, 17, 0.90)'
-          : 'rgba(8, 11, 17, 0.62)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        borderBottom: scrolled
-          ? '1px solid rgba(148, 163, 184, 0.18)'
-          : '1px solid rgba(148, 163, 184, 0.08)',
-      }}
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+    <section
+      id="hero"
+      className="relative min-h-[100dvh] w-full flex flex-col justify-between overflow-hidden pt-20 pb-6"
+      style={{ backgroundColor: 'var(--bg)' }}
+      aria-label="Hero"
     >
-      <nav
-        className="max-w-7xl mx-auto px-6 md:px-10 h-16 md:h-18 flex items-center justify-between gap-4"
-        role="navigation"
-        aria-label="Main navigation"
-      >
-        {/* Monogram + Full name brand mark */}
-        <a
-          href="#hero"
-          className="inline-flex items-center gap-2.5 group whitespace-nowrap focus-visible:outline-none"
-          aria-label="Anmol Goyal — home"
+      {/* Subtle ambient glow backdrop */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+        style={{
+          background: isDark
+            ? 'radial-gradient(50% 45% at 50% 46%, rgba(250, 204, 21, 0.10) 0%, rgba(59, 130, 246, 0.06) 42%, transparent 74%)'
+            : 'radial-gradient(50% 45% at 50% 46%, rgba(250, 204, 21, 0.18) 0%, rgba(59, 130, 246, 0.08) 42%, transparent 74%)',
+        }}
+      />
+
+      {/* Center Stage Content */}
+      <div className="relative z-10 flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-8 flex flex-col items-center justify-center">
+        {/* Eyebrow */}
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
+          className="relative z-20 text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] mb-4 sm:mb-6 text-center"
+          style={{ color: isDark ? '#FDE047' : '#D97706' }}
         >
-          <span
-            className="inline-flex items-center justify-center h-8 w-8 rounded-lg font-display font-bold text-xs tracking-tight transition-transform duration-200 group-hover:scale-105"
-            style={{
-              background: 'linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)',
-              color: '#FFFFFF',
-              boxShadow: '0 4px 14px rgba(59, 130, 246, 0.32)',
-            }}
-            aria-hidden="true"
-          >
-            AG
-          </span>
-          <span
-            className="font-display font-semibold tracking-tight text-sm md:text-[15px] transition-colors duration-200 group-hover:text-white"
-            style={{ color: '#F1F5F9', letterSpacing: '-0.02em' }}
-          >
-            Anmol Goyal
-          </span>
-        </a>
+          {PROFILE.headline}
+        </motion.p>
 
-        {/* Desktop nav inside sleek hairline pill */}
-        <ul
-          className="hidden md:flex items-center gap-1 p-1 rounded-full"
-          style={{
-            background: 'rgba(15, 20, 30, 0.65)',
-            border: '1px solid rgba(148, 163, 184, 0.14)',
-          }}
-        >
-          {NAV_LINKS.map((link) => {
-            const isActive = activeId === link.id
-            return (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  className="block px-4 py-1.5 rounded-full text-xs font-medium tracking-[0.06em] transition-all duration-200 hover:text-white"
-                  style={{
-                    color: isActive ? '#FFFFFF' : '#94A3B8',
-                    backgroundColor: isActive ? 'rgba(59, 130, 246, 0.18)' : 'transparent',
-                    boxShadow: isActive ? 'inset 0 0 0 1px rgba(59, 130, 246, 0.35)' : 'none',
-                  }}
-                >
-                  {link.label}
-                </a>
-              </li>
-            )
-          })}
-        </ul>
-
-        {/* Desktop CTA */}
-        <div className="hidden md:block">
-          <PrimaryButton href="#contact" aria-label="Get in touch" className="!px-5 !py-2.5 !text-[11px]">
-            Get in Touch
-          </PrimaryButton>
-        </div>
-
-        {/* Mobile hamburger */}
-        <button
-          type="button"
-          className="md:hidden flex flex-col gap-1.5 p-2 hover:text-white transition-colors duration-200"
-          style={{ color: '#CBD5E1' }}
-          onClick={() => setMenuOpen((v) => !v)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-        >
-          <motion.span
-            className="block w-5 h-px bg-current"
-            animate={menuOpen ? { rotate: 45, y: 3.5 } : { rotate: 0, y: 0 }}
-            transition={{ duration: 0.2 }}
-          />
-          <motion.span
-            className="block w-5 h-px bg-current"
-            animate={menuOpen ? { opacity: 0 } : { opacity: 1 }}
-            transition={{ duration: 0.2 }}
-          />
-          <motion.span
-            className="block w-5 h-px bg-current"
-            animate={menuOpen ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }}
-            transition={{ duration: 0.2 }}
-          />
-        </button>
-      </nav>
-
-      {/* Mobile menu */}
-      <motion.div
-        className="md:hidden overflow-hidden"
-        initial={false}
-        animate={menuOpen ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
-        transition={{ duration: 0.24, ease: 'easeInOut' }}
-      >
-        <ul
-          className="flex flex-col px-6 pb-6 pt-2 gap-3 border-t border-white/10"
-          style={{ background: 'rgba(8, 11, 17, 0.96)', backdropFilter: 'blur(16px)' }}
-        >
-          {NAV_LINKS.map((link) => (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                className="block py-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors duration-200 hover:text-white"
-                style={{ color: '#CBD5E1' }}
-                onClick={() => setMenuOpen(false)}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-          <li className="pt-2">
-            <PrimaryButton href="#contact" className="w-full" onClick={() => setMenuOpen(false)}>
-              Get in Touch
-            </PrimaryButton>
-          </li>
-        </ul>
-      </motion.div>
-    </motion.header>
-  )
-}
-
-/* ── Hero section ──────────────────────────────────────────────── */
-export default function HeroSection() {
-  return (
-    <>
-      <Navbar />
-
-      <section
-        id="hero"
-        className="relative flex flex-col justify-between overflow-x-clip pt-24 md:pt-28 pb-8"
-        style={{ minHeight: '100dvh' }}
-        aria-label="Introduction"
-      >
-        {/* Main content vertically centered in available space */}
-        <div className="relative z-10 flex-1 flex items-center">
-          <div className="max-w-7xl mx-auto w-full px-6 md:px-10 py-8 md:py-12">
-            <div className="max-w-2xl">
-              {/* Role eyebrow */}
-              <FadeIn delay={0.05} y={14}>
-                <p
-                  className="inline-flex items-center gap-2.5 font-medium uppercase mb-5"
-                  style={{
-                    fontSize: '0.75rem',
-                    letterSpacing: '0.16em',
-                    color: '#60A5FA',
-                  }}
-                >
-                  <span
-                    className="h-1.5 w-1.5 rounded-full flex-none"
-                    style={{ backgroundColor: '#3B82F6' }}
-                    aria-hidden="true"
-                  />
-                  <span>Software Engineer · Full-Stack Developer</span>
-                </p>
-              </FadeIn>
-
-              {/* Prominent Full Name heading — explicit CSS rules so it never collapses */}
-              <FadeIn delay={0.12} y={24} duration={0.7}>
-                <h1
-                  className="hero-title font-display font-bold mb-6"
-                  style={{
-                    fontSize: 'clamp(3.25rem, 7vw, 6.25rem)',
-                    lineHeight: 0.96,
-                    letterSpacing: '-0.04em',
-                    color: '#F8FAFC',
-                  }}
-                >
-                  Anmol{' '}
-                  <span style={{ color: '#3B82F6' }}>Goyal</span>
-                </h1>
-              </FadeIn>
-
-              {/* Supporting bio */}
-              <FadeIn delay={0.22} y={18}>
-                <p
-                  className="leading-relaxed"
-                  style={{
-                    color: '#94A3B8',
-                    fontSize: 'clamp(1rem, 1.35vw, 1.15rem)',
-                    maxWidth: '52ch',
-                  }}
-                >
-                  I build reliable software from the inside out: APIs, databases,
-                  real-time communication, and applied AI systems designed to stay
-                  correct under real-world load.
-                </p>
-              </FadeIn>
-
-              {/* CTAs */}
-              <FadeIn delay={0.32} y={18}>
-                <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-8 sm:mt-10">
-                  <PrimaryButton href="#projects" aria-label="View my projects">
-                    View Projects
-                  </PrimaryButton>
-                  <OutlineButton href="#contact" aria-label="Get in touch">
-                    Get in Touch
-                  </OutlineButton>
-                  <OutlineButton
-                    href="https://github.com/anmolgoyal2006"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub profile"
-                  >
-                    <span>GitHub</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.85} />
-                  </OutlineButton>
-                </div>
-              </FadeIn>
-
-              {/* Key metrics */}
-              <FadeIn delay={0.42} y={16}>
-                <dl
-                  className="grid grid-cols-3 gap-6 sm:gap-10 max-w-lg mt-12 sm:mt-14 pt-8"
-                  style={{ borderTop: '1px solid rgba(148, 163, 184, 0.14)' }}
-                >
-                  {[
-                    { value: '600+', label: 'LeetCode problems' },
-                    { value: '4', label: 'Featured projects' },
-                    { value: '8.84', label: 'CGPA at PEC' },
-                  ].map((s) => (
-                    <div key={s.label} className="flex flex-col gap-1.5">
-                      <dt className="sr-only">{s.label}</dt>
-                      <dd
-                        className="font-display font-semibold leading-none"
-                        style={{
-                          fontSize: 'clamp(1.55rem, 2.8vw, 2.2rem)',
-                          color: '#F1F5F9',
-                        }}
-                      >
-                        {s.value}
-                      </dd>
-                      <span
-                        className="uppercase font-medium"
-                        style={{
-                          fontSize: '0.7rem',
-                          letterSpacing: '0.12em',
-                          color: '#94A3B8',
-                        }}
-                      >
-                        {s.label}
-                      </span>
-                    </div>
-                  ))}
-                </dl>
-              </FadeIn>
-            </div>
+        {/* Perfectly balanced 3-column stage so ALL of ANMOL and GOYAL are 100% visible */}
+        <div className="relative w-full grid grid-cols-1 md:grid-cols-[1fr_minmax(250px,320px)_1fr] items-center gap-3 md:gap-2 min-h-[260px] sm:min-h-[300px] lg:min-h-[340px]">
+          {/* Full-width 3D Mascot & Sunburst Canvas anchored to the exact center of the title row */}
+          <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] h-[420px] sm:h-[470px] lg:h-[520px] z-0">
+            <Suspense fallback={null}>
+              <HeroScene />
+            </Suspense>
           </div>
+
+          {/* Left Word: ANMOL */}
+          <h1
+            aria-label="Anmol Goyal"
+            className="contents"
+          >
+            <span className="relative z-10 font-display font-bold flex items-center justify-center md:justify-end tracking-[-0.04em] select-none">
+              {FIRST_LETTERS.map((l, i) => (
+                <motion.span
+                  key={`f-${i}`}
+                  initial={{ y: 40, opacity: 0, rotate: -5 }}
+                  animate={{ y: 0, opacity: 1, rotate: 0 }}
+                  transition={{ delay: 0.08 + i * 0.05, type: 'spring', stiffness: 220, damping: 18 }}
+                  className="hero-letter"
+                  style={{
+                    color: l.color,
+                    fontSize: 'clamp(3rem, 5.4vw, 5.4rem)',
+                    textShadow: isDark ? '0 10px 28px rgba(0,0,0,0.65)' : '0 6px 18px rgba(15,23,42,0.14)',
+                  }}
+                >
+                  {l.char}
+                </motion.span>
+              ))}
+            </span>
+
+            {/* Transparent center window for the live 3D mascot & sunburst */}
+            <span className="hidden md:block h-[260px] lg:h-[320px]" aria-hidden="true" />
+
+            {/* Mobile gap between words so mascot sits cleanly between */}
+            <span className="block md:hidden h-[200px] sm:h-[240px]" aria-hidden="true" />
+
+            {/* Right Word: GOYAL */}
+            <span className="relative z-10 font-display font-bold flex items-center justify-center md:justify-start tracking-[-0.04em] select-none">
+              {LAST_LETTERS.map((l, i) => (
+                <motion.span
+                  key={`l-${i}`}
+                  initial={{ y: 40, opacity: 0, rotate: 5 }}
+                  animate={{ y: 0, opacity: 1, rotate: 0 }}
+                  transition={{ delay: 0.22 + i * 0.05, type: 'spring', stiffness: 220, damping: 18 }}
+                  className="hero-letter"
+                  style={{
+                    color: l.color,
+                    fontSize: 'clamp(3rem, 5.4vw, 5.4rem)',
+                    textShadow: isDark ? '0 10px 28px rgba(0,0,0,0.65)' : '0 6px 18px rgba(15,23,42,0.14)',
+                  }}
+                >
+                  {l.char}
+                </motion.span>
+              ))}
+            </span>
+          </h1>
         </div>
 
-        {/* Scroll cue in normal flow — impossible to overlap stats */}
-        <div className="relative z-10 flex justify-center pt-6">
-          <ScrollCue />
-        </div>
-      </section>
-    </>
+        {/* Supporting tagline + animated discipline cycler */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.6 }}
+          className="mt-6 sm:mt-8 text-center max-w-2xl"
+        >
+          <p className="text-sm sm:text-base md:text-lg font-medium" style={{ color: 'var(--ink-dim)' }}>
+            {PROFILE.subheadline}
+          </p>
+          <div className="mt-1.5 h-6 flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em]">
+            <span style={{ color: 'var(--ink-soft)' }}>I build as a</span>
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={PROFILE.roles[roleIdx]}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+                style={{ color: '#38BDF8' }}
+              >
+                {PROFILE.roles[roleIdx]}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+        </motion.div>
+
+        {/* Actions + Social Links */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.65, duration: 0.6 }}
+          className="mt-6 flex flex-col items-center gap-4"
+        >
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#projects"
+              className="pill-btn"
+              style={{
+                background: 'linear-gradient(135deg, #FACC15 0%, #F59E0B 100%)',
+                color: '#0F172A',
+                boxShadow: '0 10px 28px rgba(245, 158, 11, 0.35)',
+              }}
+            >
+              <span>Explore my projects</span>
+              <ArrowDown className="w-4 h-4" />
+            </a>
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="pill-btn"
+              style={{
+                background: isDark ? 'rgba(18, 23, 38, 0.85)' : '#FFFFFF',
+                color: 'var(--ink)',
+                border: '1px solid var(--line)',
+              }}
+            >
+              <FileText className="w-4 h-4" />
+              <span>Download Resume</span>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {[
+              { icon: GithubIcon, href: PROFILE.socials.github.href, label: 'GitHub', color: '#E2E8F0' },
+              { icon: LinkedinIcon, href: PROFILE.socials.linkedin.href, label: 'LinkedIn', color: '#38BDF8' },
+              { icon: Code2, href: PROFILE.socials.leetcode.href, label: 'LeetCode', color: '#F59E0B' },
+              { icon: Mail, href: `mailto:${PROFILE.email}`, label: 'Email', color: '#F43F5E' },
+            ].map(({ icon: Icon, href, label, color }) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel={href.startsWith('http') ? 'noreferrer' : undefined}
+                aria-label={label}
+                title={label}
+                className="w-9 h-9 rounded-full flex items-center justify-center transition-transform duration-200 hover:-translate-y-1 hover:scale-105"
+                style={{
+                  background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)',
+                  border: '1px solid var(--line)',
+                  color: isDark ? color : '#0F172A',
+                }}
+              >
+                <Icon className="w-4 h-4" />
+              </a>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Scroll Indicator */}
+      <div className="relative z-10 flex justify-center pt-3">
+        <a
+          href="#about"
+          className="inline-flex flex-col items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.22em]"
+          style={{ color: 'var(--ink-soft)' }}
+        >
+          <span>Scroll to enter</span>
+          <motion.span animate={{ y: [0, 4, 0] }} transition={{ repeat: Infinity, duration: 1.8 }}>
+            <ArrowDown className="w-3.5 h-3.5" style={{ color: '#F59E0B' }} />
+          </motion.span>
+        </a>
+      </div>
+    </section>
   )
 }
