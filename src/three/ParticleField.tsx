@@ -12,7 +12,7 @@ function seededValue(index: number, offset: number) {
   return value - Math.floor(value)
 }
 
-export default function ParticleField({ count = 800, color = '#8ba7b8', reducedMotion = false }: ParticleFieldProps & { reducedMotion?: boolean }) {
+export default function ParticleField({ count = 800, color = '#8ba7b8', reducedMotion = false, seed = 0 }: ParticleFieldProps & { reducedMotion?: boolean; seed?: number }) {
   const meshRef = useRef<THREE.InstancedMesh>(null!)
 
   const dummy = useMemo(() => new THREE.Object3D(), [])
@@ -21,14 +21,14 @@ export default function ParticleField({ count = 800, color = '#8ba7b8', reducedM
     const speeds = new Float32Array(count)
     const sizes = new Float32Array(count)
     for (let i = 0; i < count; i++) {
-      positions[i * 3] = (seededValue(i, 0) - 0.5) * 30
-      positions[i * 3 + 1] = (seededValue(i, 1) - 0.5) * 30
-      positions[i * 3 + 2] = (seededValue(i, 2) - 0.5) * 30 - 5
-      speeds[i] = 0.05 + seededValue(i, 3) * 0.15
-      sizes[i] = seededValue(i, 4)
+      positions[i * 3] = (seededValue(i + seed, 0) - 0.5) * 30
+      positions[i * 3 + 1] = (seededValue(i + seed, 1) - 0.5) * 30
+      positions[i * 3 + 2] = (seededValue(i + seed, 2) - 0.5) * 30 - 5
+      speeds[i] = 0.05 + seededValue(i + seed, 3) * 0.15
+      sizes[i] = seededValue(i + seed, 4)
     }
     return { positions, speeds, sizes }
-  }, [count])
+  }, [count, seed])
 
   useFrame(({ clock }) => {
     if (count === 0 || reducedMotion) return

@@ -4,16 +4,17 @@ import FadeIn from '../components/FadeIn'
 import SectionHeading from '../components/SectionHeading'
 import OutlineButton from '../components/OutlineButton'
 
+const TOPIC_COLORS = ['#3b82ff', '#6c4dff', '#ff7a3d']
 const TOPICS = [
-  { label: 'Dynamic Programming', color: '#4f7a8a' },
-  { label: 'Graphs',              color: '#5a7a4a' },
-  { label: 'Trees',               color: '#7a5a8a' },
-  { label: 'Heaps',               color: '#7a6a3a' },
-  { label: 'Sliding Window',      color: '#4a6a7a' },
-  { label: 'Union-Find',          color: '#6a4a7a' },
-  { label: 'Monotonic Stack',     color: '#4a7a5a' },
-  { label: 'Binary Search',       color: '#5a4a8a' },
-]
+  'Dynamic Programming',
+  'Graphs',
+  'Trees',
+  'Heaps',
+  'Sliding Window',
+  'Union-Find',
+  'Monotonic Stack',
+  'Binary Search',
+].map((label, index) => ({ label, color: TOPIC_COLORS[index % TOPIC_COLORS.length] }))
 
 /* Animated radial progress ring */
 function ProgressRing({
@@ -43,7 +44,7 @@ function ProgressRing({
         cy={radius + stroke}
         r={radius}
         fill="none"
-        stroke="rgba(215,226,234,0.06)"
+        stroke="rgba(236,234,244,0.06)"
         strokeWidth={stroke}
       />
       {/* Progress arc */}
@@ -91,7 +92,7 @@ function Constellation() {
           key={i}
           x1={`${pts[a][0]}%`} y1={`${pts[a][1]}%`}
           x2={`${pts[b][0]}%`} y2={`${pts[b][1]}%`}
-          stroke="rgba(215,226,234,0.05)"
+          stroke="rgba(236,234,244,0.05)"
           strokeWidth="0.3"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -103,7 +104,7 @@ function Constellation() {
         <motion.circle
           key={i}
           cx={`${x}%`} cy={`${y}%`} r="0.6"
-          fill="rgba(215,226,234,0.25)"
+          fill="rgba(236,234,244,0.25)"
           initial={{ scale: 0 }}
           whileInView={{ scale: 1 }}
           viewport={{ once: true }}
@@ -126,8 +127,7 @@ export default function DSASection() {
     <section
       ref={sectionRef}
       id="dsa"
-      className="relative py-24 sm:py-32 md:py-40 px-6 md:px-10 overflow-hidden"
-      style={{ backgroundColor: 'rgba(12,12,12,0.5)', backdropFilter: 'blur(6px)' }}
+      className="page-section relative py-24 md:py-32 px-6 md:px-8 overflow-hidden"
       aria-labelledby="dsa-heading"
     >
       {/* Parallax constellation */}
@@ -141,7 +141,7 @@ export default function DSASection() {
         aria-hidden="true"
         style={{
           background:
-            'radial-gradient(ellipse 60% 50% at 50% 60%, rgba(139,167,184,0.04) 0%, transparent 70%)',
+            'radial-gradient(ellipse 60% 50% at 50% 60%, rgba(108,77,255,0.04) 0%, transparent 70%)',
         }}
       />
 
@@ -155,22 +155,22 @@ export default function DSASection() {
           <div className="mt-14 sm:mt-18 md:mt-20 flex flex-col items-center gap-4">
             {/* Ring + number */}
             <div className="relative flex items-center justify-center" style={{ width: 200, height: 200 }}>
-              <ProgressRing radius={90} stroke={6} progress={0.72} color="rgba(139,167,184,0.55)" />
+              <ProgressRing radius={90} stroke={6} progress={0.72} color="#3b82ff" />
               <div className="flex flex-col items-center gap-0">
                 <span
-                  className="font-black text-[#D7E2EA] leading-none"
+                  className="font-display font-semibold text-[#ECEAF4] leading-none"
                   style={{ fontSize: 'clamp(2.8rem, 6vw, 4rem)' }}
                 >
                   600+
                 </span>
-                <span className="text-[10px] uppercase tracking-[0.25em] text-[#D7E2EA]/35 font-medium mt-1">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-[#ECEAF4]/35 font-medium mt-1">
                   Problems
                 </span>
               </div>
             </div>
 
             <p
-              className="text-[#D7E2EA]/45 font-light text-center max-w-md"
+              className="text-[#ECEAF4]/45 font-light text-center max-w-md"
               style={{ fontSize: 'clamp(0.875rem, 1.5vw, 1rem)' }}
             >
               Solved on LeetCode — spanning a range of data structures and algorithmic patterns.
@@ -190,7 +190,7 @@ export default function DSASection() {
         {/* Topic chips */}
         <div className="mt-16 sm:mt-20">
           <FadeIn delay={0.25} y={16}>
-            <p className="text-center text-xs uppercase tracking-widest text-[#D7E2EA]/30 font-medium mb-6">
+            <p className="text-center text-xs uppercase tracking-widest text-[#ECEAF4]/30 font-medium mb-6">
               Areas covered
             </p>
           </FadeIn>
@@ -216,7 +216,7 @@ export default function DSASection() {
 
         {/* Note on what's not claimed */}
         <FadeIn delay={0.7} y={10}>
-          <p className="text-center text-[#D7E2EA]/20 text-xs mt-12 font-light tracking-wide max-w-sm mx-auto">
+          <p className="text-center text-[#ECEAF4]/20 text-xs mt-12 font-light tracking-wide max-w-sm mx-auto">
             Consistent practice — no invented ratings or contest rankings.
           </p>
         </FadeIn>

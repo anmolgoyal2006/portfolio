@@ -16,7 +16,7 @@ const NAV_LINKS = [
 function ScrollCue() {
   return (
     <motion.div
-      className="flex flex-col items-center gap-1.5 text-[#D7E2EA]/30"
+      className="flex flex-col items-center gap-2 text-ink/40"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: 1.8, duration: 0.8 }}
@@ -24,7 +24,7 @@ function ScrollCue() {
     >
       <span className="text-[10px] uppercase tracking-[0.2em] font-medium">Scroll</span>
       <motion.div
-        className="w-px h-10 bg-gradient-to-b from-[#D7E2EA]/30 to-transparent"
+        className="w-px h-10 bg-gradient-to-b from-blue/70 to-transparent"
         animate={{ scaleY: [0.4, 1, 0.4], opacity: [0.3, 0.7, 0.3] }}
         transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
       />
@@ -48,10 +48,10 @@ function Navbar() {
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
         background: scrolled
-          ? 'rgba(12,12,12,0.85)'
+          ? 'rgba(12,14,18,0.88)'
           : 'transparent',
-        backdropFilter: scrolled ? 'blur(12px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(215,226,234,0.07)' : '1px solid transparent',
+        backdropFilter: scrolled ? 'blur(16px)' : 'none',
+        borderBottom: scrolled ? '1px solid rgba(236,234,244,0.08)' : '1px solid transparent',
       }}
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -65,8 +65,8 @@ function Navbar() {
         {/* Logo / name */}
         <a
           href="#hero"
-          className="font-black uppercase tracking-tight text-[#D7E2EA] text-base md:text-lg
-                     hover:opacity-70 transition-opacity duration-200"
+          className="font-display font-semibold tracking-tight text-ink text-base md:text-lg
+                     hover:text-blue transition-colors duration-200"
           aria-label="Anmol Goyal — home"
         >
           Anmol.
@@ -78,8 +78,8 @@ function Navbar() {
             <li key={link.label}>
               <a
                 href={link.href}
-                className="text-sm font-medium uppercase tracking-widest text-[#D7E2EA]/70
-                           hover:text-[#D7E2EA] transition-colors duration-200"
+                className="text-sm font-medium uppercase tracking-widest text-ink/70
+                           hover:text-blue transition-colors duration-200"
               >
                 {link.label}
               </a>
@@ -96,7 +96,7 @@ function Navbar() {
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden flex flex-col gap-1.5 p-2 text-[#D7E2EA]/70 hover:text-[#D7E2EA]
+          className="md:hidden flex flex-col gap-2 p-2 text-ink/70 hover:text-ink
                      transition-colors duration-200"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -128,15 +128,15 @@ function Navbar() {
         transition={{ duration: 0.25, ease: 'easeInOut' }}
       >
         <ul
-          className="flex flex-col px-6 pb-5 gap-4 border-t border-[#D7E2EA]/10"
-          style={{ background: 'rgba(12,12,12,0.95)', backdropFilter: 'blur(12px)' }}
+          className="flex flex-col px-6 pb-6 gap-4 border-t border-ink/10"
+          style={{ background: 'rgba(12,14,18,0.96)', backdropFilter: 'blur(16px)' }}
         >
           {NAV_LINKS.map((link) => (
             <li key={link.label}>
               <a
                 href={link.href}
                 className="block py-2 text-sm font-medium uppercase tracking-widest
-                           text-[#D7E2EA]/70 hover:text-[#D7E2EA] transition-colors duration-200"
+                           text-ink/70 hover:text-blue transition-colors duration-200"
                 onClick={() => setMenuOpen(false)}
               >
                 {link.label}
@@ -166,7 +166,10 @@ export default function HeroSection() {
         id="hero"
         ref={sectionRef}
         className="relative min-h-screen flex flex-col justify-center overflow-hidden"
-        style={{ backgroundColor: 'rgba(12,12,12,0.45)', paddingTop: '4rem', backdropFilter: 'blur(6px)' }}
+        style={{
+          paddingTop: '4rem',
+          background: 'linear-gradient(90deg, rgba(12,14,18,0.92) 0%, rgba(12,14,18,0.55) 46%, rgba(12,14,18,0.05) 100%)',
+        }}
         aria-label="Introduction"
       >
 
@@ -175,7 +178,7 @@ export default function HeroSection() {
           className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] pointer-events-none"
           aria-hidden="true"
           style={{
-            background: 'radial-gradient(ellipse at 50% 0%, rgba(139,167,184,0.07) 0%, transparent 70%)',
+            background: 'radial-gradient(ellipse at 70% 40%, rgba(59,130,255,0.16) 0%, transparent 55%)',
           }}
         />
 
@@ -183,7 +186,7 @@ export default function HeroSection() {
         <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-10 pb-20 pt-12 sm:pt-16 md:pt-20">
           {/* Eyebrow */}
           <FadeIn delay={0.05} y={16}>
-            <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.3em] text-[#D7E2EA]/40 mb-5 sm:mb-7">
+            <p className="text-label font-medium uppercase text-orange mb-6">
               Software Engineer · Full-Stack Developer
             </p>
           </FadeIn>
@@ -191,21 +194,15 @@ export default function HeroSection() {
           {/* Display heading */}
           <div className="mb-5 sm:mb-7" style={{ overflowX: 'clip', overflowY: 'visible' }}>
             <FadeIn delay={0.12} y={60} duration={0.8}>
-              <h1
-                className="hero-heading font-black uppercase tracking-tight leading-[0.95]"
-                style={{ fontSize: 'clamp(10vw, 12vw, 160px)', paddingBottom: '0.05em' }}
-              >
-                Hi, I&apos;m Anmol.
+              <h1 className="font-display font-semibold text-hero text-ink">
+                Hi, I&apos;m <span className="text-blue">Anmol.</span>
               </h1>
             </FadeIn>
           </div>
 
           {/* Supporting text */}
           <FadeIn delay={0.3} y={20}>
-            <p
-              className="text-[#D7E2EA]/65 font-light leading-relaxed max-w-xl"
-              style={{ fontSize: 'clamp(1rem, 1.8vw, 1.25rem)' }}
-            >
+            <p className="text-ink/70 leading-relaxed max-w-xl text-body">
               I enjoy understanding how systems work behind the scenes — APIs,
               databases, real-time communication, and the layers that make
               applications reliable.
@@ -242,12 +239,12 @@ export default function HeroSection() {
               ].map((s) => (
                 <div key={s.label} className="flex flex-col gap-0.5">
                   <span
-                    className="font-black text-[#D7E2EA] leading-none"
+                    className="font-display font-semibold text-ink leading-none"
                     style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}
                   >
                     {s.value}
                   </span>
-                  <span className="text-xs uppercase tracking-widest text-[#D7E2EA]/35 font-medium">
+                  <span className="text-label uppercase text-ink/45 font-medium">
                     {s.label}
                   </span>
                 </div>
@@ -266,7 +263,7 @@ export default function HeroSection() {
           className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
           aria-hidden="true"
           style={{
-            background: 'linear-gradient(to bottom, transparent, #0c0c0c)',
+            background: 'linear-gradient(to bottom, transparent, rgba(12,14,18,0.95))',
           }}
         />
       </section>

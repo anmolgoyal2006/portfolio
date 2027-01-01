@@ -30,13 +30,7 @@ export default function OutlineButton({
       target={target}
       rel={rel}
       aria-label={ariaLabel}
-      className={`inline-flex items-center justify-center rounded-full border border-[#D7E2EA]/30
-        text-[#D7E2EA] font-medium uppercase tracking-widest cursor-pointer select-none
-        px-7 py-2.5 sm:px-9 sm:py-3
-        text-xs sm:text-sm
-        transition-all duration-200 hover:bg-[#D7E2EA]/8 hover:border-[#D7E2EA]/60
-        active:scale-[0.97]
-        ${className}`}
+      className={`btn btn-outline ${className}`}
       style={style}
     >
       {children}

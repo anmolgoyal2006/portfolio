@@ -15,8 +15,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="relative py-24 sm:py-32 md:py-40 px-6 md:px-10 overflow-hidden"
-      style={{ backgroundColor: 'rgba(12,12,12,0.5)', backdropFilter: 'blur(6px)' }}
+      className="page-section relative py-24 md:py-32 px-6 md:px-8 overflow-hidden"
       aria-labelledby="about-heading"
     >
       {/* Subtle ambient glow */}
@@ -25,7 +24,7 @@ export default function AboutSection() {
         aria-hidden="true"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(139,167,184,0.05) 0%, transparent 65%)',
+            'radial-gradient(ellipse at center, rgba(108,77,255,0.05) 0%, transparent 65%)',
         }}
       />
 
@@ -40,7 +39,7 @@ export default function AboutSection() {
           <div className="flex flex-col gap-8">
             <AnimatedText
               text={ABOUT_TEXT}
-              className="font-light leading-relaxed text-[#D7E2EA]/75"
+              className="font-light leading-relaxed text-[#ECEAF4]/75"
               style={{ fontSize: 'clamp(1.05rem, 1.9vw, 1.3rem)' }}
             />
 
@@ -49,24 +48,24 @@ export default function AboutSection() {
               <div
                 className="rounded-2xl p-5 sm:p-6 border"
                 style={{
-                  background: 'rgba(139,167,184,0.04)',
-                  borderColor: 'rgba(215,226,234,0.09)',
+                  background: 'rgba(108,77,255,0.04)',
+                  borderColor: 'rgba(236,234,244,0.09)',
                 }}
               >
-                <p className="text-xs uppercase tracking-widest text-[#D7E2EA]/35 font-medium mb-3">
+                <p className="text-xs uppercase tracking-widest text-[#ECEAF4]/35 font-medium mb-3">
                   Education
                 </p>
-                <p className="text-[#D7E2EA] font-semibold text-base sm:text-lg leading-snug">
+                <p className="text-[#ECEAF4] font-semibold text-base sm:text-lg leading-snug">
                   B.Tech — Computer Science Engineering
                 </p>
-                <p className="text-[#D7E2EA]/55 text-sm mt-1">
+                <p className="text-[#ECEAF4]/55 text-sm mt-1">
                   Punjab Engineering College (PEC), Chandigarh
                 </p>
                 <div className="flex gap-4 mt-3">
-                  <span className="text-xs text-[#D7E2EA]/40 uppercase tracking-wide">
+                  <span className="text-xs text-[#ECEAF4]/40 uppercase tracking-wide">
                     2024–2028
                   </span>
-                  <span className="text-xs text-[#D7E2EA]/40 uppercase tracking-wide">
+                  <span className="text-xs text-[#ECEAF4]/40 uppercase tracking-wide">
                     CGPA 8.84 / 10
                   </span>
                 </div>
@@ -105,21 +104,21 @@ export default function AboutSection() {
               <div
                 className="rounded-2xl p-5 sm:p-6 border flex items-center gap-5"
                 style={{
-                  background: 'rgba(139,167,184,0.04)',
-                  borderColor: 'rgba(215,226,234,0.09)',
+                  background: 'rgba(108,77,255,0.04)',
+                  borderColor: 'rgba(236,234,244,0.09)',
                 }}
               >
                 <span
-                  className="font-black text-[#D7E2EA] leading-none flex-none"
+                  className="font-display font-semibold text-[#ECEAF4] leading-none flex-none"
                   style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}
                 >
                   600+
                 </span>
                 <div>
-                  <p className="text-[#D7E2EA] font-medium text-sm">
+                  <p className="text-[#ECEAF4] font-medium text-sm">
                     LeetCode Problems Solved
                   </p>
-                  <p className="text-[#D7E2EA]/40 text-xs mt-0.5">
+                  <p className="text-[#ECEAF4]/40 text-xs mt-0.5">
                     DP · Graphs · Trees · Heaps · Sliding Window · Union-Find
                   </p>
                 </div>
@@ -136,7 +135,7 @@ export default function AboutSection() {
 function StackGroup({ label, items }: { label: string; items: string[] }) {
   return (
     <div>
-      <p className="text-xs uppercase tracking-widest text-[#D7E2EA]/35 font-medium mb-3">
+      <p className="text-xs uppercase tracking-widest text-[#ECEAF4]/35 font-medium mb-3">
         {label}
       </p>
       <div className="flex flex-wrap gap-2">
@@ -144,10 +143,10 @@ function StackGroup({ label, items }: { label: string; items: string[] }) {
           <span
             key={item}
             className="px-3 py-1 rounded-full text-xs font-medium border
-                       text-[#D7E2EA]/65 hover:text-[#D7E2EA] transition-colors duration-200"
+                       text-[#ECEAF4]/65 hover:text-[#ECEAF4] transition-colors duration-200"
             style={{
-              borderColor: 'rgba(215,226,234,0.13)',
-              background: 'rgba(215,226,234,0.04)',
+              borderColor: 'rgba(236,234,244,0.13)',
+              background: 'rgba(236,234,244,0.04)',
             }}
           >
             {item}

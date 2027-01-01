@@ -1,9 +1,13 @@
-import { lazy, Suspense, useRef, useState } from 'react'
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import gsap from 'gsap'
+import ScrollTrigger from 'gsap/ScrollTrigger'
 import FadeIn from '../components/FadeIn'
 import SectionHeading from '../components/SectionHeading'
 import OutlineButton from '../components/OutlineButton'
-const ProjectVisual3D = lazy(() => import('../three/project-visuals/ProjectVisual3D'))
+import ProjectStage from '../components/ProjectStage'
+
+gsap.registerPlugin(ScrollTrigger)
 
 /* ─────────────────────────────────────────────────────────────────
    Data
@@ -21,8 +25,9 @@ interface Project {
   engineeringDetails: EngineeringDetail[]
   githubUrl?: string
   liveUrl?: string
-  accentColor: string   // used for subtle tints
-  visual: 'studentai' | 'trace' | 'cricket' | 'sahara'
+  accentColor: string
+  image: string
+  imageAlt: string
 }
 
 const PROJECTS: Project[] = [
@@ -66,8 +71,9 @@ const PROJECTS: Project[] = [
     ],
     githubUrl: 'https://github.com/anmolgoyal2006/Student-Dashboard',
     liveUrl: 'https://student-dashboard-ashy-rho.vercel.app',
-    accentColor: '#4f7a8a',
-    visual: 'studentai',
+    accentColor: '#3b82ff',
+    image: '/projects/studentai.png',
+    imageAlt: 'StudentAI dashboard with CGPA 8.91, attendance by subject, and a live gauge',
   },
   {
     number: '02',
@@ -103,8 +109,9 @@ const PROJECTS: Project[] = [
       },
     ],
     githubUrl: 'https://github.com/anmolgoyal2006/trace',
-    accentColor: '#5a6a8a',
-    visual: 'trace',
+    accentColor: '#6c4dff',
+    image: '/projects/trace.png',
+    imageAlt: 'TRACE command dashboard with sighting volume and camera distribution charts',
   },
   {
     number: '03',
@@ -142,8 +149,9 @@ const PROJECTS: Project[] = [
     ],
     githubUrl: 'https://github.com/anmolgoyal2006/Cricket-Attacks',
     liveUrl: 'https://cricket-attacks.vercel.app',
-    accentColor: '#5a7a4a',
-    visual: 'cricket',
+    accentColor: '#ff7a3d',
+    image: '/projects/cricket.png',
+    imageAlt: 'Cricket Clash card collection with rarity, roles, and player ratings',
   },
   {
     number: '04',
@@ -181,13 +189,11 @@ const PROJECTS: Project[] = [
       },
     ],
     liveUrl: 'https://sahara-seven-virid.vercel.app',
-    accentColor: '#7a5a8a',
-    visual: 'sahara',
+    accentColor: '#3b82ff',
+    image: '/projects/sahara.png',
+    imageAlt: 'Sahara elder care homepage with verified workers, AI companion, and SOS',
   },
 ]
-
-const TOTAL = PROJECTS.length
-
 
 /* ─────────────────────────────────────────────────────────────────
    Engineering details expandable panel
@@ -234,8 +240,8 @@ function EngineeringPanel({ details, accentColor }: { details: EngineeringDetail
                     className={`px-3 py-1 rounded-full text-xs font-medium border transition-all duration-200`}
                     style={
                       activeIdx === i
-                        ? { background: `${accentColor}25`, borderColor: `${accentColor}60`, color: '#D7E2EA' }
-                        : { background: 'transparent', borderColor: 'rgba(215,226,234,0.12)', color: 'rgba(215,226,234,0.45)' }
+                        ? { background: `${accentColor}25`, borderColor: `${accentColor}60`, color: '#ECEAF4' }
+                        : { background: 'transparent', borderColor: 'rgba(236,234,244,0.12)', color: 'rgba(236,234,244,0.45)' }
                     }
                   >
                     {d.heading}
@@ -253,7 +259,7 @@ function EngineeringPanel({ details, accentColor }: { details: EngineeringDetail
                   transition={{ duration: 0.2 }}
                 >
                   <p
-                    className="text-[#D7E2EA]/60 font-light leading-relaxed"
+                    className="text-[#ECEAF4]/60 font-light leading-relaxed"
                     style={{ fontSize: 'clamp(0.8rem, 1.4vw, 0.95rem)' }}
                   >
                     {details[activeIdx].body}
@@ -268,51 +274,35 @@ function EngineeringPanel({ details, accentColor }: { details: EngineeringDetail
   )
 }
 
-/* ─────────────────────────────────────────────────────────────────
-   Single project card (sticky stacking)
-───────────────────────────────────────────────────────────────── */
-interface CardProps {
-  project: Project
-  index: number
-  scrollYProgress: ReturnType<typeof useScroll>['scrollYProgress']
-}
-
-function ProjectCard({ project, index, scrollYProgress }: CardProps) {
-  const targetScale = 1 - (TOTAL - 1 - index) * 0.04
-  const scale = useTransform(scrollYProgress, [index / TOTAL, 1], [1, targetScale])
-
+function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className="h-[90vh] flex items-start" style={{ paddingTop: `${index * 30}px` }}>
-      <motion.article
-        className="sticky top-20 md:top-24 w-full rounded-[32px] sm:rounded-[40px] md:rounded-[48px]
-                   border overflow-hidden"
+    <article className="project-row" aria-label={`Project: ${project.name}`}>
+      <div
+        className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center rounded-card border p-6 sm:p-8 md:p-10"
         style={{
-          scale,
-          backgroundColor: '#0e1418',
-          borderColor: `${project.accentColor}30`,
-          transformOrigin: 'top center',
-          boxShadow: `0 0 60px ${project.accentColor}08`,
+          background: 'rgba(22, 18, 42, 0.78)',
+          borderColor: `${project.accentColor}33`,
         }}
-        aria-label={`Project: ${project.name}`}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-          {/* Left — content */}
-          <div className="p-6 sm:p-8 md:p-10 flex flex-col gap-5 order-2 lg:order-1">
+        <div className="project-stage-wrap order-1">
+          <ProjectStage src={project.image} alt={project.imageAlt} accent={project.accentColor} />
+        </div>
+        <div className="project-copy flex flex-col gap-5 order-2">
             {/* Header row */}
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-baseline gap-3">
                 <span
-                  className="font-black leading-none"
+                  className="font-display font-semibold leading-none"
                   style={{ color: `${project.accentColor}70`, fontSize: 'clamp(2rem, 5vw, 4rem)' }}
                 >
                   {project.number}
                 </span>
                 <div>
-                  <p className="text-[10px] uppercase tracking-widest text-[#D7E2EA]/35 font-medium mb-0.5">
+                  <p className="text-[10px] uppercase tracking-widest text-[#ECEAF4]/35 font-medium mb-0.5">
                     {project.category}
                   </p>
                   <h3
-                    className="font-bold text-[#D7E2EA] leading-tight"
+                    className="font-bold text-[#ECEAF4] leading-tight"
                     style={{ fontSize: 'clamp(1.1rem, 2.5vw, 1.8rem)' }}
                   >
                     {project.name}
@@ -355,7 +345,7 @@ function ProjectCard({ project, index, scrollYProgress }: CardProps) {
 
             {/* Description */}
             <p
-              className="text-[#D7E2EA]/55 font-light leading-relaxed"
+              className="text-[#ECEAF4]/55 font-light leading-relaxed"
               style={{ fontSize: 'clamp(0.8rem, 1.3vw, 0.95rem)' }}
             >
               {project.description}
@@ -367,7 +357,7 @@ function ProjectCard({ project, index, scrollYProgress }: CardProps) {
                 <li key={h} className="flex items-start gap-2.5">
                   <span className="mt-1.5 w-1 h-1 rounded-full flex-none" style={{ backgroundColor: `${project.accentColor}80` }} />
                   <span
-                    className="text-[#D7E2EA]/50 font-light leading-snug"
+                    className="text-[#ECEAF4]/50 font-light leading-snug"
                     style={{ fontSize: 'clamp(0.75rem, 1.2vw, 0.875rem)' }}
                   >
                     {h}
@@ -395,22 +385,9 @@ function ProjectCard({ project, index, scrollYProgress }: CardProps) {
 
             {/* Engineering details expandable */}
             <EngineeringPanel details={project.engineeringDetails} accentColor={project.accentColor} />
-          </div>
-
-          {/* Right — visual */}
-          <div
-            className="order-1 lg:order-2 flex items-center justify-center p-6 sm:p-8 min-h-[200px] sm:min-h-[260px] lg:min-h-0"
-            style={{ background: `${project.accentColor}08` }}
-          >
-            <div className="w-full max-w-[440px] aspect-[440/300] rounded-xl overflow-hidden">
-              <Suspense fallback={<div className="h-full w-full" />}>
-                <ProjectVisual3D type={project.visual} />
-              </Suspense>
-            </div>
-          </div>
         </div>
-      </motion.article>
-    </div>
+      </div>
+    </article>
   )
 }
 
@@ -419,17 +396,37 @@ function ProjectCard({ project, index, scrollYProgress }: CardProps) {
 ───────────────────────────────────────────────────────────────── */
 export default function ProjectsSection() {
   const containerRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  })
+
+  useEffect(() => {
+    const root = containerRef.current
+    if (!root) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.project-row').forEach((row) => {
+        gsap.from(row, {
+          y: 56,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: row,
+            start: 'top 82%',
+            toggleActions: 'play none none none',
+          },
+        })
+      })
+    }, root)
+
+    return () => ctx.revert()
+  }, [])
 
   return (
     <section
       id="projects"
       ref={containerRef}
-      className="px-4 sm:px-6 md:px-8 pt-20 sm:pt-28 md:pt-36 pb-20"
-      style={{ backgroundColor: 'rgba(12,12,12,0.5)', backdropFilter: 'blur(6px)' }}
+      className="page-section px-4 sm:px-6 md:px-8 pt-24 md:pt-32 pb-24"
       aria-labelledby="projects-heading"
     >
       <div className="max-w-7xl mx-auto">
@@ -438,19 +435,14 @@ export default function ProjectsSection() {
         </SectionHeading>
 
         <FadeIn delay={0.15} y={16}>
-          <p className="text-center text-[#D7E2EA]/35 text-sm mt-4 mb-16 sm:mb-20 font-light tracking-wide">
-            Four projects across applied AI, computer vision, real-time systems, and full-stack engineering
+          <p className="text-center text-ink/50 text-body mt-6 mb-16 md:mb-24 font-normal max-w-2xl mx-auto">
+            Four products across academic systems, computer vision, real-time play, and elder care.
           </p>
         </FadeIn>
 
-        <div>
-          {PROJECTS.map((project, i) => (
-            <ProjectCard
-              key={project.number}
-              project={project}
-              index={i}
-              scrollYProgress={scrollYProgress}
-            />
+        <div className="flex flex-col gap-16 md:gap-24">
+          {PROJECTS.map((project) => (
+            <ProjectCard key={project.number} project={project} />
           ))}
         </div>
       </div>

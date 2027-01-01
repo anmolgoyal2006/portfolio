@@ -2,7 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Global reset ────────────────────────────────────────────── */
+/* ─── Design tokens ───────────────────────────────────────────── */
+:root {
+  --charcoal: #0c0e12;
+  --charcoal-2: #141820;
+  --violet-surface: #16122a;
+  --violet-surface-2: #1c1733;
+  --blue: #3b82ff;
+  --violet: #6c4dff;
+  --orange: #ff7a3d;
+  --ink: #eceaf4;
+  --ink-dim: rgba(236, 234, 244, 0.72);
+  --ink-mute: rgba(236, 234, 244, 0.46);
+  --line: rgba(236, 234, 244, 0.12);
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+  --space-16: 128px;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --text-body: clamp(1rem, 0.94rem + 0.28vw, 1.25rem);
+  --radius: 24px;
+  --wash-opacity: 0.22;
+}
+
 *,
 *::before,
 *::after {
@@ -18,54 +45,174 @@ html {
 html,
 body,
 #root {
-  background-color: #0c0c0c;
-  font-family: 'Kanit', sans-serif;
-  color: #d7e2ea;
+  background-color: var(--charcoal);
+  font-family: var(--font-body);
+  color: var(--ink);
+  font-size: var(--text-body);
 }
 
-/* ─── Typography utilities ────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
 
-/* Display gradient — #646973 → #BBCCD7 (vertical, warm-to-cool neutral) */
 .hero-heading {
-  background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--ink);
 }
 
-/* Accent gradient for tech emphasis */
 .accent-gradient {
-  background: linear-gradient(135deg, #8ba7b8 0%, #d7e2ea 60%, #a8bfcc 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--blue);
 }
 
-/* Subtle border utility */
 .border-dim {
-  border-color: rgba(215, 226, 234, 0.12);
+  border-color: var(--line);
 }
 
-/* Glass card */
-.glass {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(215, 226, 234, 0.09);
-  backdrop-filter: blur(8px);
+.glass,
+.ix-card {
+  background: rgba(22, 18, 42, 0.72);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
 }
 
-/* ─── Scrollbar ───────────────────────────────────────────────── */
+.ix-card:hover {
+  border-color: rgba(59, 130, 255, 0.45);
+  background: rgba(28, 23, 51, 0.88);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.page-section {
+  background: transparent;
+}
+
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0c0c0c;
+  background: var(--charcoal);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e2a32;
-  border-radius: 3px;
+  background: #2a2448;
+  border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2a3a45;
+  background: #3b82ff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ─── Buttons ─────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 12px 32px;
+  font-size: 0.75rem;
+  line-height: 1;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--blue);
+  border: 1px solid transparent;
+  box-shadow: 0 8px 24px rgba(59, 130, 255, 0.28);
+}
+
+.btn-primary:hover {
+  background: #5b94ff;
+  box-shadow: 0 12px 28px rgba(59, 130, 255, 0.38);
+}
+
+.btn-outline {
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(236, 234, 244, 0.28);
+}
+
+.btn-outline:hover {
+  border-color: var(--blue);
+  color: #fff;
+  background: rgba(59, 130, 255, 0.12);
+}
+
+.btn.is-success {
+  background: transparent;
+  color: var(--orange);
+  border-color: rgba(255, 122, 61, 0.7);
+  box-shadow: none;
+}
+
+/* ─── Project stage motion ────────────────────────────────────── */
+.project-stage {
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 420ms ease;
+  transform-style: preserve-3d;
+}
+
+.stage-shot {
+  animation: stage-drift 16s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.stage-sheen {
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.16) 48%, transparent 62%);
+  background-size: 220% 100%;
+  animation: sheen 7.5s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+.stage-live {
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes stage-drift {
+  0% { transform: scale(1.06) translate3d(0, 0, 0); }
+  50% { transform: scale(1.12) translate3d(-1.8%, -1.2%, 0); }
+  100% { transform: scale(1.06) translate3d(0, 0, 0); }
+}
+
+@keyframes sheen {
+  0%, 70% { background-position: 130% 0; }
+  100% { background-position: -40% 0; }
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.project-stage:hover .stage-shot {
+  animation-play-state: paused;
 }
 
 /* ─── Reduced motion ──────────────────────────────────────────── */
@@ -78,11 +225,16 @@ body,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
 
-/* ─── Focus ring (accessibility) ─────────────────────────────── */
-:focus-visible {
-  outline: 2px solid rgba(215, 226, 234, 0.6);
-  outline-offset: 3px;
-  border-radius: 4px;
+  .stage-shot,
+  .stage-sheen,
+  .stage-live {
+    animation: none !important;
+  }
+
+  .ix-card:hover,
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
 }

@@ -9,6 +9,7 @@ import EngineeringMindsetSection from './sections/EngineeringMindsetSection'
 import ContactSection from './sections/ContactSection'
 import { lazy, Suspense } from 'react'
 import { MotionConfig } from 'framer-motion'
+import Atmosphere from './components/Atmosphere'
 
 const Scene = lazy(() => import('./three/Scene'))
 
@@ -16,9 +17,10 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div style={{ overflowX: 'clip', backgroundColor: 'transparent' }}>
-        <Suspense fallback={<div className="fixed inset-0 z-0 bg-[#0c0c0c]" aria-hidden="true" />}>
+        <Suspense fallback={<div className="fixed inset-0 z-0 bg-charcoal" aria-hidden="true" />}>
           <Scene />
         </Suspense>
+        <Atmosphere />
         <div className="relative z-10">
           <HeroSection />
           <MarqueeSection />

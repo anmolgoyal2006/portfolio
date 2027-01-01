@@ -10,8 +10,8 @@ export default function TechBadge({ label, variant = 'default' }: TechBadgeProps
         border transition-colors duration-200
         ${
           variant === 'accent'
-            ? 'border-accent/40 text-accent bg-accent/8 hover:bg-accent/15'
-            : 'border-[#D7E2EA]/15 text-[#D7E2EA]/70 bg-[#D7E2EA]/5 hover:bg-[#D7E2EA]/10 hover:text-[#D7E2EA]'
+            ? 'border-blue/40 text-blue bg-blue/10 hover:bg-blue/20'
+            : 'border-ink/15 text-ink/70 bg-ink/5 hover:bg-ink/10 hover:text-ink hover:border-blue/40'
         }`}
     >
       {label}

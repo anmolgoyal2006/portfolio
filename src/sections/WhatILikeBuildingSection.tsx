@@ -43,8 +43,7 @@ export default function WhatILikeBuildingSection() {
   return (
     <section
       id="building"
-      className="py-24 sm:py-32 md:py-40 px-6 md:px-10"
-      style={{ backgroundColor: 'rgba(12,12,12,0.5)', backdropFilter: 'blur(6px)' }}
+      className="page-section py-24 md:py-32 px-6 md:px-8"
       aria-labelledby="building-heading"
     >
       <div className="max-w-6xl mx-auto">
@@ -58,12 +57,12 @@ export default function WhatILikeBuildingSection() {
               <li
                 className="group py-8 sm:py-10 md:py-12 grid grid-cols-1 md:grid-cols-[auto_1fr] gap-6 md:gap-12
                            border-b transition-colors duration-200"
-                style={{ borderColor: 'rgba(215,226,234,0.09)' }}
+                style={{ borderColor: 'rgba(236,234,244,0.09)' }}
               >
                 {/* Number */}
                 <span
-                  className="font-black leading-none text-[#D7E2EA]/12
-                             group-hover:text-[#D7E2EA]/20 transition-colors duration-300
+                  className="font-display font-semibold leading-none text-[#ECEAF4]/12
+                             group-hover:text-[#ECEAF4]/20 transition-colors duration-300
                              hidden md:block"
                   style={{ fontSize: 'clamp(3rem, 7vw, 100px)', minWidth: '1.2em' }}
                 >
@@ -75,13 +74,13 @@ export default function WhatILikeBuildingSection() {
                   <div className="flex items-center gap-4">
                     {/* Mobile number */}
                     <span
-                      className="font-black leading-none text-[#D7E2EA]/20 md:hidden"
+                      className="font-display font-semibold leading-none text-[#ECEAF4]/20 md:hidden"
                       style={{ fontSize: 'clamp(1.8rem, 5vw, 3rem)' }}
                     >
                       {item.number}
                     </span>
                     <h3
-                      className="font-bold uppercase tracking-tight text-[#D7E2EA]
+                      className="font-bold uppercase tracking-tight text-[#ECEAF4]
                                  group-hover:text-white transition-colors duration-200"
                       style={{ fontSize: 'clamp(1.1rem, 2.5vw, 1.75rem)' }}
                     >
@@ -90,8 +89,8 @@ export default function WhatILikeBuildingSection() {
                   </div>
 
                   <p
-                    className="font-light leading-relaxed text-[#D7E2EA]/55
-                               group-hover:text-[#D7E2EA]/70 transition-colors duration-200 max-w-2xl"
+                    className="font-light leading-relaxed text-[#ECEAF4]/55
+                               group-hover:text-[#ECEAF4]/70 transition-colors duration-200 max-w-2xl"
                     style={{ fontSize: 'clamp(0.875rem, 1.5vw, 1.05rem)' }}
                   >
                     {item.description}
@@ -104,9 +103,9 @@ export default function WhatILikeBuildingSection() {
                         className="px-2.5 py-0.5 rounded-full text-[11px] font-medium
                                    uppercase tracking-wide border"
                         style={{
-                          borderColor: 'rgba(139,167,184,0.2)',
-                          color: 'rgba(139,167,184,0.65)',
-                          background: 'rgba(139,167,184,0.05)',
+                          borderColor: 'rgba(108,77,255,0.2)',
+                          color: 'rgba(108,77,255,0.65)',
+                          background: 'rgba(108,77,255,0.05)',
                         }}
                       >
                         {tag}

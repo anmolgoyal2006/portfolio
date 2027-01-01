@@ -37,13 +37,7 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="py-24 sm:py-32 md:py-40 px-6 md:px-10"
-      style={{
-        backgroundColor: 'rgba(15,21,24,0.5)',
-        backdropFilter: 'blur(6px)',
-        borderTop: '1px solid rgba(215,226,234,0.06)',
-        borderBottom: '1px solid rgba(215,226,234,0.06)',
-      }}
+      className="page-section py-24 md:py-32 px-6 md:px-8 border-y border-ink/10"
       aria-labelledby="skills-heading"
     >
       <div className="max-w-6xl mx-auto">
@@ -51,7 +45,7 @@ export default function SkillsSection() {
           Skills
         </SectionHeading>
 
-        <p className="text-center text-[#D7E2EA]/40 text-sm mt-4 mb-16 sm:mb-20 md:mb-24 font-light tracking-wide">
+        <p className="text-center text-[#ECEAF4]/40 text-sm mt-4 mb-16 sm:mb-20 md:mb-24 font-light tracking-wide">
           Technologies I&apos;ve worked with
         </p>
 
@@ -59,16 +53,10 @@ export default function SkillsSection() {
           {SKILL_GROUPS.map((group, i) => (
             <FadeIn key={group.label} delay={i * 0.07} y={24}>
               <div
-                className="rounded-2xl p-6 sm:p-7 h-full flex flex-col gap-4
-                           border transition-all duration-300
-                           hover:border-[rgba(215,226,234,0.18)]"
-                style={{
-                  background: 'rgba(255,255,255,0.025)',
-                  borderColor: 'rgba(215,226,234,0.08)',
-                }}
+                className="ix-card p-6 sm:p-8 h-full flex flex-col gap-4"
               >
                 {/* Group label */}
-                <p className="text-xs uppercase tracking-widest text-[#D7E2EA]/35 font-semibold">
+                <p className="text-xs uppercase tracking-widest text-[#ECEAF4]/35 font-semibold">
                   {group.label}
                 </p>
 
@@ -78,13 +66,13 @@ export default function SkillsSection() {
                     <span
                       key={item}
                       className="px-3 py-1.5 rounded-lg text-xs font-medium
-                                 text-[#D7E2EA]/70 hover:text-[#D7E2EA]
+                                 text-[#ECEAF4]/70 hover:text-[#ECEAF4]
                                  border transition-all duration-200
-                                 hover:border-[rgba(215,226,234,0.25)]
-                                 hover:bg-[rgba(215,226,234,0.07)]"
+                                 hover:border-[rgba(236,234,244,0.25)]
+                                 hover:bg-[rgba(236,234,244,0.07)]"
                       style={{
-                        borderColor: 'rgba(215,226,234,0.10)',
-                        background: 'rgba(215,226,234,0.03)',
+                        borderColor: 'rgba(236,234,244,0.10)',
+                        background: 'rgba(236,234,244,0.03)',
                       }}
                     >
                       {item}
@@ -98,7 +86,7 @@ export default function SkillsSection() {
 
         {/* Footnote */}
         <FadeIn delay={0.5} y={12}>
-          <p className="text-center text-[#D7E2EA]/25 text-xs mt-10 sm:mt-14 font-light tracking-wide">
+          <p className="text-center text-[#ECEAF4]/25 text-xs mt-10 sm:mt-14 font-light tracking-wide">
             Applied across StudentAI, TRACE, Cricket Clash and Sahara
           </p>
         </FadeIn>
