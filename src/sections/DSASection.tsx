@@ -149,7 +149,7 @@ export default function DSASection() {
             </p>
 
             <OutlineButton
-              href="https://leetcode.com/anmolxgoyal"
+              href="https://leetcode.com/u/Anmol19042006/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LeetCode profile"

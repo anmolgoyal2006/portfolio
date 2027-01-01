@@ -18,12 +18,12 @@ const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     label: 'LinkedIn',
-    href: 'https://linkedin.com/in/anmolxgoyal',
+    href: 'https://www.linkedin.com/in/anmol-goyal-015354383/',
     description: 'Professional profile',
   },
   {
     label: 'LeetCode',
-    href: 'https://leetcode.com/anmolxgoyal',
+    href: 'https://leetcode.com/u/Anmol19042006/',
     description: '600+ problems solved',
   },
 ]
