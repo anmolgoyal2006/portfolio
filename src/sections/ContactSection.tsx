@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
 import FadeIn from '../components/FadeIn'
 import PrimaryButton from '../components/PrimaryButton'
 
@@ -13,7 +14,7 @@ const SOCIAL_LINKS: SocialLink[] = [
   {
     label: 'GitHub',
     href: 'https://github.com/anmolgoyal2006',
-    description: 'Source code and projects',
+    description: 'Source code and repositories',
   },
   {
     label: 'LinkedIn',
@@ -38,64 +39,54 @@ export default function ContactSection() {
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {
-      // fallback: open mail client
       window.location.href = `mailto:${EMAIL}`
     }
   }
 
   return (
     <>
-      {/* ── Contact section ──────────────────────────────── */}
       <section
         id="contact"
-        className="page-section py-24 md:py-32 px-6 md:px-8 relative overflow-hidden"
+        className="page-section scroll-mt-20 py-24 md:py-32 px-6 md:px-10 relative border-t border-white/10"
         aria-labelledby="contact-heading"
       >
-        {/* Ambient glow */}
-        <div
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] pointer-events-none"
-          aria-hidden="true"
-          style={{
-            background:
-              'radial-gradient(ellipse at 50% 100%, rgba(108,77,255,0.06) 0%, transparent 65%)',
-          }}
-        />
-
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          {/* Heading */}
-          <FadeIn delay={0} y={40}>
+          <FadeIn delay={0} y={24}>
+            <p
+              className="uppercase font-medium mb-4"
+              style={{ fontSize: '0.75rem', letterSpacing: '0.16em', color: '#60A5FA' }}
+            >
+              Contact
+            </p>
             <h2
               id="contact-heading"
-              className="font-display font-semibold leading-none tracking-tight text-ink text-section"
+              className="font-display font-semibold tracking-tight"
+              style={{
+                fontSize: 'clamp(2.25rem, 4.2vw, 4rem)',
+                lineHeight: 1.02,
+                letterSpacing: '-0.03em',
+                color: '#F1F5F9',
+              }}
             >
-              Let&apos;s build
-              <br />
-              something useful.
+              Let&apos;s build something useful.
             </h2>
           </FadeIn>
 
-          {/* Subtext */}
-          <FadeIn delay={0.2} y={20}>
-            <p
-              className="text-[#ECEAF4]/45 font-light leading-relaxed max-w-lg mx-auto mt-7 mb-10 sm:mb-12"
-              style={{ fontSize: 'clamp(0.9rem, 1.6vw, 1.1rem)' }}
-            >
-              I&apos;m always interested in discussing software, systems, interesting
-              technical problems, and opportunities to build useful products.
+          <FadeIn delay={0.14} y={16}>
+            <p className="text-ink-soft leading-relaxed max-w-lg mx-auto mt-6 mb-10 text-body">
+              Always open to discussing software, backend systems, interesting technical problems, and engineering opportunities.
             </p>
           </FadeIn>
 
-          {/* Primary CTA — email */}
-          <FadeIn delay={0.3} y={20}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12 sm:mb-14">
-              <PrimaryButton
-                href={`mailto:${EMAIL}`}
-                aria-label="Send me an email"
-              >
-                Send an Email
+          <FadeIn delay={0.22} y={16}>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-14">
+              <PrimaryButton href={`mailto:${EMAIL}`} aria-label="Send an email to Anmol Goyal">
+                <Mail className="h-3.5 w-3.5" strokeWidth={1.85} />
+                <span>Send Email</span>
               </PrimaryButton>
 
               <button
+                type="button"
                 onClick={handleCopyEmail}
                 className={`btn btn-outline ${copied ? 'is-success' : ''}`}
                 aria-label="Copy email address"
@@ -104,22 +95,26 @@ export default function ContactSection() {
                   {copied ? (
                     <motion.span
                       key="copied"
-                      initial={{ opacity: 0, y: 4 }}
+                      className="inline-flex items-center gap-2"
+                      initial={{ opacity: 0, y: 3 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.15 }}
+                      exit={{ opacity: 0, y: -3 }}
+                      transition={{ duration: 0.14 }}
                     >
-                      Copied ✓
+                      <Check className="h-3.5 w-3.5" strokeWidth={2.2} />
+                      <span>Copied</span>
                     </motion.span>
                   ) : (
                     <motion.span
                       key="copy"
-                      initial={{ opacity: 0, y: 4 }}
+                      className="inline-flex items-center gap-2"
+                      initial={{ opacity: 0, y: 3 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.15 }}
+                      exit={{ opacity: 0, y: -3 }}
+                      transition={{ duration: 0.14 }}
                     >
-                      Copy Email
+                      <Copy className="h-3.5 w-3.5" strokeWidth={1.85} />
+                      <span>Copy Email</span>
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -127,24 +122,22 @@ export default function ContactSection() {
             </div>
           </FadeIn>
 
-          {/* Social links */}
-          <FadeIn delay={0.45} y={16}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
+          <FadeIn delay={0.3} y={14}>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
               {SOCIAL_LINKS.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col items-center gap-1 transition-opacity duration-200
-                             hover:opacity-100 opacity-50"
+                  className="ix-card group p-5 flex flex-col items-center gap-1.5 text-center"
                   aria-label={`${link.label} — ${link.description}`}
                 >
-                  <span className="text-sm font-medium uppercase tracking-widest text-[#ECEAF4]
-                                   group-hover:text-white transition-colors duration-200">
-                    {link.label} ↗
+                  <span className="inline-flex items-center gap-1 text-sm font-medium uppercase tracking-[0.12em] text-ink group-hover:text-accent transition-colors duration-200">
+                    {link.label}
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.85} />
                   </span>
-                  <span className="text-xs text-[#ECEAF4]/40 font-light">
+                  <span className="text-xs text-ink-soft">
                     {link.description}
                   </span>
                 </a>
@@ -154,31 +147,28 @@ export default function ContactSection() {
         </div>
       </section>
 
-      {/* ── Footer ───────────────────────────────────────── */}
       <footer
-        className="page-section px-6 md:px-8 py-10 border-t border-ink/10"
+        className="page-section px-6 md:px-10 py-10 border-t border-white/10"
         role="contentinfo"
       >
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-          {/* Name + role */}
           <div className="text-center sm:text-left">
-            <p className="font-display font-semibold uppercase tracking-tight text-[#ECEAF4] text-base">
-              Anmol Goyal
+            <p className="font-display font-semibold tracking-tight text-ink text-base">
+              Anmol Goyal<span className="text-accent">.</span>
             </p>
-            <p className="text-xs text-[#ECEAF4]/35 font-light mt-0.5 tracking-wide">
+            <p className="text-xs text-ink-soft mt-0.5">
               Software Engineer · Full-Stack Developer
             </p>
           </div>
 
-          {/* Nav links */}
           <nav aria-label="Footer navigation">
-            <ul className="flex flex-wrap justify-center gap-5 sm:gap-7">
+            <ul className="flex flex-wrap justify-center gap-6">
               {['About', 'Skills', 'Projects', 'Contact'].map((label) => (
                 <li key={label}>
                   <a
                     href={`#${label.toLowerCase()}`}
-                    className="text-xs uppercase tracking-widest font-medium text-[#ECEAF4]/35
-                               hover:text-[#ECEAF4]/70 transition-colors duration-200"
+                    className="text-xs uppercase tracking-[0.14em] font-medium text-ink-soft
+                               hover:text-ink transition-colors duration-200"
                   >
                     {label}
                   </a>
@@ -187,27 +177,9 @@ export default function ContactSection() {
             </ul>
           </nav>
 
-          {/* Social + copyright */}
-          <div className="flex flex-col items-center sm:items-end gap-2">
-            <div className="flex gap-4">
-              {SOCIAL_LINKS.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs uppercase tracking-widest font-medium text-[#ECEAF4]/30
-                             hover:text-[#ECEAF4]/60 transition-colors duration-200"
-                  aria-label={link.label}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-            <p className="text-[10px] text-[#ECEAF4]/20 font-light">
-              © {new Date().getFullYear()} Anmol Goyal
-            </p>
-          </div>
+          <p className="text-xs text-ink-mute">
+            © {new Date().getFullYear()} Anmol Goyal
+          </p>
         </div>
       </footer>
     </>

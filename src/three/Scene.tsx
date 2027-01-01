@@ -31,10 +31,14 @@ function useScenePreferences() {
 
 function MobileFallback() {
   return (
-    <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div className="absolute -right-16 top-16 h-72 w-72 rounded-full bg-blue/20 blur-3xl" />
-      <div className="absolute right-10 bottom-24 h-64 w-64 rounded-full bg-violet/25 blur-3xl" />
-      <div className="absolute right-1/3 top-1/3 h-16 w-16 rounded-full bg-orange/40 blur-2xl" />
+    <div className="absolute inset-0 overflow-hidden bg-bg" aria-hidden="true">
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(75% 45% at 85% 20%, rgba(59, 130, 246, 0.16) 0%, transparent 65%)',
+        }}
+      />
     </div>
   )
 }
@@ -43,12 +47,12 @@ export default function Scene() {
   const { smallScreen, reducedMotion } = useScenePreferences()
 
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+    <div className="fixed inset-0 z-0 pointer-events-none bg-bg" aria-hidden="true">
       {smallScreen ? (
         <MobileFallback />
       ) : (
         <Canvas
-          camera={{ position: [0.2, 0.1, 8.2], fov: 42 }}
+          camera={{ position: [0.2, 0.1, 8.8], fov: 40 }}
           gl={{
             antialias: true,
             alpha: true,
@@ -61,14 +65,15 @@ export default function Scene() {
           eventPrefix="client"
           onCreated={({ gl }) => {
             gl.toneMapping = ACESFilmicToneMapping
-            gl.toneMappingExposure = 1.12
+            gl.toneMappingExposure = 1.05
+            gl.setClearColor('#080b11', 0)
           }}
         >
-          <fog attach="fog" args={['#0c0e12', 12, 28]} />
+          <fog attach="fog" args={['#080b11', 12, 28]} />
           <Suspense fallback={null}>
             <LightingRig reducedMotion={reducedMotion} />
-            <ParticleField count={220} color="#7aa2ff" reducedMotion={reducedMotion} />
-            <ParticleField count={36} color="#ff7a3d" seed={480} reducedMotion={reducedMotion} />
+            <ParticleField count={72} color="#60a5fa" reducedMotion={reducedMotion} />
+            <ParticleField count={32} color="#94a3b8" seed={480} reducedMotion={reducedMotion} />
             <FloatingGeometry reducedMotion={reducedMotion} />
             <CameraRig />
           </Suspense>

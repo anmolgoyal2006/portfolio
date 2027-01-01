@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import type { ElementType, ReactNode, CSSProperties } from 'react'
+import type { ReactNode, CSSProperties } from 'react'
 import { motion, useInView } from 'framer-motion'
 import type { Variants } from 'framer-motion'
 
@@ -9,7 +9,6 @@ interface FadeInProps {
   duration?: number
   x?: number
   y?: number
-  as?: ElementType
   className?: string
   style?: CSSProperties
 }
@@ -17,15 +16,14 @@ interface FadeInProps {
 export default function FadeIn({
   children,
   delay = 0,
-  duration = 0.7,
+  duration = 0.65,
   x = 0,
-  y = 30,
-  as: Tag = 'div',
+  y = 24,
   className,
   style,
 }: FadeInProps) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '40px', amount: 0 })
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '80px', amount: 'some' })
 
   const variants: Variants = {
     hidden: { opacity: 0, x, y },
@@ -36,15 +34,13 @@ export default function FadeIn({
       transition: {
         delay,
         duration,
-        ease: [0.25, 0.1, 0.25, 1],
+        ease: [0.22, 1, 0.36, 1],
       },
     },
   }
 
-  const MotionTag = motion.create(Tag as ElementType)
-
   return (
-    <MotionTag
+    <motion.div
       ref={ref}
       className={className}
       style={style}
@@ -53,6 +49,6 @@ export default function FadeIn({
       animate={inView ? 'visible' : 'hidden'}
     >
       {children}
-    </MotionTag>
+    </motion.div>
   )
 }

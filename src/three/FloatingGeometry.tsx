@@ -5,21 +5,22 @@ import * as THREE from 'three'
 import { sceneState } from './sceneState'
 
 const glass = {
-  color: '#c9d7ff',
-  metalness: 0.04,
-  roughness: 0.06,
-  transmission: 0.92,
-  thickness: 1.15,
-  ior: 1.45,
+  color: '#bfdbfe',
+  metalness: 0.08,
+  roughness: 0.08,
+  transmission: 0.88,
+  thickness: 0.9,
+  ior: 1.48,
   transparent: true,
-  envMapIntensity: 1.35,
+  opacity: 0.9,
+  envMapIntensity: 1.25,
 } as const
 
 const metal = {
-  color: '#d5d8e2',
-  metalness: 1,
-  roughness: 0.16,
-  envMapIntensity: 1.5,
+  color: '#94a3b8',
+  metalness: 0.92,
+  roughness: 0.22,
+  envMapIntensity: 1.4,
 } as const
 
 export default function FloatingGeometry({ reducedMotion = false }: { reducedMotion?: boolean }) {
@@ -33,13 +34,13 @@ export default function FloatingGeometry({ reducedMotion = false }: { reducedMot
     const py = sceneState.pointerY
 
     if (groupRef.current) {
-      const targetY = px * 0.35
-      const targetX = -py * 0.22
-      groupRef.current.rotation.y += (targetY - groupRef.current.rotation.y) * 0.06
-      groupRef.current.rotation.x += (targetX - groupRef.current.rotation.x) * 0.06
-      groupRef.current.position.x = 2.4 + Math.sin(p * Math.PI) * 0.7
-      groupRef.current.position.y = Math.sin(p * Math.PI * 2) * 0.55
-      groupRef.current.rotation.z = p * 0.45
+      const targetY = px * 0.28
+      const targetX = -py * 0.18
+      groupRef.current.rotation.y += (targetY - groupRef.current.rotation.y) * 0.05
+      groupRef.current.rotation.x += (targetX - groupRef.current.rotation.x) * 0.05
+      groupRef.current.position.x = 3.55 + Math.sin(p * Math.PI) * 0.5
+      groupRef.current.position.y = 0.05 + Math.sin(p * Math.PI * 2) * 0.45
+      groupRef.current.rotation.z = p * 0.35
     }
 
     if (reducedMotion) return
@@ -47,70 +48,74 @@ export default function FloatingGeometry({ reducedMotion = false }: { reducedMot
     spin.current.forEach((object, index) => {
       if (!object) return
       if (object.userData.baseY === undefined) object.userData.baseY = object.position.y
-      object.rotation.x += delta * (0.12 + index * 0.03)
-      object.rotation.y += delta * (0.16 + index * 0.02)
+      object.rotation.x += delta * (0.1 + index * 0.025)
+      object.rotation.y += delta * (0.14 + index * 0.02)
       const base = object.userData.baseY as number
-      object.position.y = base + Math.sin(t * 0.45 + index * 1.3) * 0.16
+      object.position.y = base + Math.sin(t * 0.42 + index * 1.3) * 0.14
     })
   })
 
   return (
-    <group ref={groupRef} position={[2.4, 0, 0]}>
+    <group ref={groupRef} position={[3.55, 0.05, 0]} scale={0.9}>
       <mesh
         ref={(node) => { spin.current[0] = node }}
-        position={[-0.4, 0.35, 0]}
+        position={[-0.3, 0.35, 0]}
         userData={{ baseY: 0.35 }}
       >
-        <icosahedronGeometry args={[1.35, 0]} />
+        <icosahedronGeometry args={[1.25, 0]} />
         <meshPhysicalMaterial {...glass} />
       </mesh>
 
       <mesh
         ref={(node) => { spin.current[1] = node }}
-        position={[1.7, -0.35, -0.8]}
+        position={[1.55, -0.35, -0.85]}
         userData={{ baseY: -0.35 }}
       >
-        <torusKnotGeometry args={[0.72, 0.2, 80, 12]} />
-        <meshStandardMaterial {...metal} />
+        <torusKnotGeometry args={[0.66, 0.17, 88, 14]} />
+        <meshStandardMaterial {...metal} color="#cbd5e1" />
       </mesh>
 
       <RoundedBox
         ref={(node) => { spin.current[2] = node }}
-        args={[1.7, 1.05, 0.16]}
-        radius={0.06}
-        position={[-1.15, -1.05, 0.9]}
+        args={[1.55, 0.96, 0.14]}
+        radius={0.07}
+        position={[-1.05, -1.05, 0.75]}
         userData={{ baseY: -1.05 }}
       >
-        <meshPhysicalMaterial {...glass} thickness={0.4} color="#d7e4ff" />
+        <meshPhysicalMaterial {...glass} thickness={0.45} color="#dbeafe" />
       </RoundedBox>
 
       <mesh
         ref={(node) => { spin.current[3] = node }}
-        position={[0.35, 1.65, -1.2]}
-        userData={{ baseY: 1.65 }}
+        position={[0.35, 1.55, -1.1]}
+        userData={{ baseY: 1.55 }}
       >
-        <octahedronGeometry args={[0.42, 0]} />
+        <octahedronGeometry args={[0.38, 0]} />
         <meshStandardMaterial
-          color="#ff7a3d"
-          emissive="#ff7a3d"
-          emissiveIntensity={0.85}
-          metalness={0.4}
-          roughness={0.25}
+          color="#3b82f6"
+          emissive="#2563eb"
+          emissiveIntensity={0.95}
+          metalness={0.5}
+          roughness={0.22}
         />
       </mesh>
 
       <mesh
         ref={(node) => { spin.current[4] = node }}
-        position={[2.35, 1.05, -1.6]}
-        userData={{ baseY: 1.05 }}
+        position={[2.05, 1.0, -1.45]}
+        userData={{ baseY: 1.0 }}
       >
-        <torusGeometry args={[0.55, 0.08, 16, 48]} />
-        <meshStandardMaterial {...metal} color="#9aa3b8" />
+        <torusGeometry args={[0.5, 0.07, 16, 48]} />
+        <meshStandardMaterial {...metal} color="#64748b" />
       </mesh>
 
-      <mesh position={[-2.1, 1.15, -1.4]} userData={{ baseY: 1.15 }} ref={(node) => { spin.current[5] = node }}>
-        <sphereGeometry args={[0.28, 24, 24]} />
-        <meshStandardMaterial {...metal} color="#8ea2ff" roughness={0.12} />
+      <mesh
+        position={[-1.65, 1.1, -1.3]}
+        userData={{ baseY: 1.1 }}
+        ref={(node) => { spin.current[5] = node }}
+      >
+        <sphereGeometry args={[0.24, 24, 24]} />
+        <meshStandardMaterial {...metal} color="#60a5fa" roughness={0.14} />
       </mesh>
     </group>
   )

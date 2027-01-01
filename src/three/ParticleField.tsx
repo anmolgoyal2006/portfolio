@@ -12,7 +12,12 @@ function seededValue(index: number, offset: number) {
   return value - Math.floor(value)
 }
 
-export default function ParticleField({ count = 800, color = '#8ba7b8', reducedMotion = false, seed = 0 }: ParticleFieldProps & { reducedMotion?: boolean; seed?: number }) {
+export default function ParticleField({
+  count = 80,
+  color = '#60a5fa',
+  reducedMotion = false,
+  seed = 0,
+}: ParticleFieldProps & { reducedMotion?: boolean; seed?: number }) {
   const meshRef = useRef<THREE.InstancedMesh>(null!)
 
   const dummy = useMemo(() => new THREE.Object3D(), [])
@@ -21,10 +26,14 @@ export default function ParticleField({ count = 800, color = '#8ba7b8', reducedM
     const speeds = new Float32Array(count)
     const sizes = new Float32Array(count)
     for (let i = 0; i < count; i++) {
-      positions[i * 3] = (seededValue(i + seed, 0) - 0.5) * 30
-      positions[i * 3 + 1] = (seededValue(i + seed, 1) - 0.5) * 30
-      positions[i * 3 + 2] = (seededValue(i + seed, 2) - 0.5) * 30 - 5
-      speeds[i] = 0.05 + seededValue(i + seed, 3) * 0.15
+      // Keep ambient pinpoints clustered gently around the 3D sculpture on the right,
+      // keeping the navbar and left-hand headline column spotless and uncluttered.
+      const angle = seededValue(i + seed, 0) * Math.PI * 2
+      const radius = 1.6 + seededValue(i + seed, 1) * 4.4
+      positions[i * 3] = 3.6 + Math.cos(angle) * radius
+      positions[i * 3 + 1] = Math.sin(angle) * (radius * 0.65) - 0.35
+      positions[i * 3 + 2] = -2.5 - seededValue(i + seed, 2) * 10
+      speeds[i] = 0.05 + seededValue(i + seed, 3) * 0.12
       sizes[i] = seededValue(i + seed, 4)
     }
     return { positions, speeds, sizes }
@@ -35,10 +44,10 @@ export default function ParticleField({ count = 800, color = '#8ba7b8', reducedM
     const t = clock.elapsedTime
     for (let i = 0; i < count; i++) {
       const x = data.positions[i * 3]
-      const y = data.positions[i * 3 + 1] + Math.sin(t * data.speeds[i] + i) * 0.15
-      const z = data.positions[i * 3 + 2] + Math.cos(t * data.speeds[i] * 0.5 + i) * 0.15
+      const y = data.positions[i * 3 + 1] + Math.sin(t * data.speeds[i] + i) * 0.1
+      const z = data.positions[i * 3 + 2] + Math.cos(t * data.speeds[i] * 0.5 + i) * 0.1
       dummy.position.set(x, y, z)
-      dummy.scale.setScalar(0.04 + data.sizes[i] * 0.06)
+      dummy.scale.setScalar(0.015 + data.sizes[i] * 0.022)
       dummy.updateMatrix()
       meshRef.current.setMatrixAt(i, dummy.matrix)
     }
@@ -48,7 +57,7 @@ export default function ParticleField({ count = 800, color = '#8ba7b8', reducedM
   return (
     <instancedMesh ref={meshRef} args={[undefined, undefined, count]}>
       <sphereGeometry args={[1, 8, 8]} />
-      <meshBasicMaterial color={color} transparent opacity={0.5} depthWrite={false} />
+      <meshBasicMaterial color={color} transparent opacity={0.32} depthWrite={false} />
     </instancedMesh>
   )
 }

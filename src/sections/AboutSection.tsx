@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import AnimatedText from '../components/AnimatedText'
 import FadeIn from '../components/FadeIn'
 import SectionHeading from '../components/SectionHeading'
@@ -5,75 +6,54 @@ import PrimaryButton from '../components/PrimaryButton'
 import OutlineButton from '../components/OutlineButton'
 
 const ABOUT_TEXT =
-  "I'm a third-year Computer Science Engineering student at Punjab Engineering College, Chandigarh. I enjoy understanding what happens behind a user interface — APIs, databases, authentication, background jobs, real-time communication, and the systems that keep applications consistent and correct."
+  "I'm a third-year Computer Science Engineering student at Punjab Engineering College, Chandigarh. I enjoy understanding what happens behind a user interface: APIs, databases, authentication, background jobs, real-time communication, and the systems that keep applications consistent and correct."
 
 const LANGUAGES = ['C++', 'JavaScript', 'TypeScript', 'Python', 'SQL']
-const BACKEND   = ['Node.js', 'Express', 'React', 'Next.js', 'MongoDB', 'PostgreSQL', 'MySQL']
-const TOOLS     = ['JWT', 'OAuth', 'Socket.io', 'Gemini', 'Jest', 'GitHub Actions']
+const BACKEND = ['Node.js', 'Express', 'React', 'Next.js', 'MongoDB', 'PostgreSQL', 'MySQL']
+const TOOLS = ['JWT', 'OAuth', 'Socket.io', 'Gemini', 'Jest', 'GitHub Actions']
 
 export default function AboutSection() {
   return (
     <section
       id="about"
-      className="page-section relative py-24 md:py-32 px-6 md:px-8 overflow-hidden"
+      className="page-section scroll-mt-20 relative py-24 md:py-32 px-6 md:px-10"
       aria-labelledby="about-heading"
     >
-      {/* Subtle ambient glow */}
-      <div
-        className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] pointer-events-none"
-        aria-hidden="true"
-        style={{
-          background:
-            'radial-gradient(ellipse at center, rgba(108,77,255,0.05) 0%, transparent 65%)',
-        }}
-      />
-
       <div className="relative z-10 max-w-6xl mx-auto">
-        {/* Heading */}
-        <SectionHeading id="about-heading" delay={0}>
-          About me
+        <SectionHeading id="about-heading" eyebrow="Background" delay={0}>
+          About Me
         </SectionHeading>
 
-        <div className="mt-16 sm:mt-20 md:mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-          {/* Left — animated bio text */}
-          <div className="flex flex-col gap-8">
+        <div className="mt-14 sm:mt-16 md:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left — bio + education */}
+          <div className="lg:col-span-7 flex flex-col gap-7">
             <AnimatedText
               text={ABOUT_TEXT}
-              className="font-light leading-relaxed text-[#ECEAF4]/75"
-              style={{ fontSize: 'clamp(1.05rem, 1.9vw, 1.3rem)' }}
+              className="font-normal leading-relaxed text-ink"
+              style={{ fontSize: 'clamp(1.05rem, 1.7vw, 1.25rem)' }}
             />
 
             {/* Education card */}
-            <FadeIn delay={0.2} y={20}>
-              <div
-                className="rounded-2xl p-5 sm:p-6 border"
-                style={{
-                  background: 'rgba(108,77,255,0.04)',
-                  borderColor: 'rgba(236,234,244,0.09)',
-                }}
-              >
-                <p className="text-xs uppercase tracking-widest text-[#ECEAF4]/35 font-medium mb-3">
+            <FadeIn delay={0.18} y={18}>
+              <div className="ix-card p-6">
+                <p className="text-xs uppercase tracking-[0.14em] text-accent font-medium mb-2.5">
                   Education
                 </p>
-                <p className="text-[#ECEAF4] font-semibold text-base sm:text-lg leading-snug">
-                  B.Tech — Computer Science Engineering
+                <p className="text-ink font-display font-semibold text-lg leading-snug">
+                  B.Tech in Computer Science Engineering
                 </p>
-                <p className="text-[#ECEAF4]/55 text-sm mt-1">
+                <p className="text-ink-soft text-sm mt-1">
                   Punjab Engineering College (PEC), Chandigarh
                 </p>
-                <div className="flex gap-4 mt-3">
-                  <span className="text-xs text-[#ECEAF4]/40 uppercase tracking-wide">
-                    2024–2028
-                  </span>
-                  <span className="text-xs text-[#ECEAF4]/40 uppercase tracking-wide">
-                    CGPA 8.84 / 10
-                  </span>
+                <div className="flex flex-wrap gap-3 mt-4">
+                  <span className="tech-chip">2024 – 2028</span>
+                  <span className="tech-chip">CGPA 8.84 / 10</span>
                 </div>
               </div>
             </FadeIn>
 
             {/* CTAs */}
-            <FadeIn delay={0.3} y={16}>
+            <FadeIn delay={0.26} y={14}>
               <div className="flex flex-wrap gap-3">
                 <PrimaryButton href="#projects">View Projects</PrimaryButton>
                 <OutlineButton
@@ -81,44 +61,35 @@ export default function AboutSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  GitHub ↗
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.85} />
                 </OutlineButton>
               </div>
             </FadeIn>
           </div>
 
-          {/* Right — tech stack */}
-          <div className="flex flex-col gap-8">
-            <FadeIn delay={0.1} y={20}>
+          {/* Right — core stack + DSA quick stat */}
+          <div className="lg:col-span-5 flex flex-col gap-7">
+            <FadeIn delay={0.1} y={18}>
               <StackGroup label="Languages" items={LANGUAGES} />
             </FadeIn>
-            <FadeIn delay={0.2} y={20}>
+            <FadeIn delay={0.18} y={18}>
               <StackGroup label="Frameworks & Databases" items={BACKEND} />
             </FadeIn>
-            <FadeIn delay={0.3} y={20}>
+            <FadeIn delay={0.24} y={18}>
               <StackGroup label="Tools & Integrations" items={TOOLS} />
             </FadeIn>
 
-            {/* DSA quick-stat */}
-            <FadeIn delay={0.4} y={16}>
-              <div
-                className="rounded-2xl p-5 sm:p-6 border flex items-center gap-5"
-                style={{
-                  background: 'rgba(108,77,255,0.04)',
-                  borderColor: 'rgba(236,234,244,0.09)',
-                }}
-              >
-                <span
-                  className="font-display font-semibold text-[#ECEAF4] leading-none flex-none"
-                  style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}
-                >
+            <FadeIn delay={0.32} y={14}>
+              <div className="ix-card p-6 flex items-center gap-5">
+                <span className="font-display font-semibold text-accent leading-none text-4xl sm:text-[2.75rem] flex-none">
                   600+
                 </span>
                 <div>
-                  <p className="text-[#ECEAF4] font-medium text-sm">
+                  <p className="text-ink font-medium text-sm">
                     LeetCode Problems Solved
                   </p>
-                  <p className="text-[#ECEAF4]/40 text-xs mt-0.5">
+                  <p className="text-ink-soft text-xs mt-1 leading-relaxed">
                     DP · Graphs · Trees · Heaps · Sliding Window · Union-Find
                   </p>
                 </div>
@@ -131,24 +102,15 @@ export default function AboutSection() {
   )
 }
 
-/* ── Inline sub-component ─────────────────────────────────────── */
 function StackGroup({ label, items }: { label: string; items: string[] }) {
   return (
     <div>
-      <p className="text-xs uppercase tracking-widest text-[#ECEAF4]/35 font-medium mb-3">
+      <p className="text-xs uppercase tracking-[0.14em] text-ink-soft font-medium mb-3">
         {label}
       </p>
       <div className="flex flex-wrap gap-2">
         {items.map((item) => (
-          <span
-            key={item}
-            className="px-3 py-1 rounded-full text-xs font-medium border
-                       text-[#ECEAF4]/65 hover:text-[#ECEAF4] transition-colors duration-200"
-            style={{
-              borderColor: 'rgba(236,234,244,0.13)',
-              background: 'rgba(236,234,244,0.04)',
-            }}
-          >
+          <span key={item} className="tech-chip">
             {item}
           </span>
         ))}

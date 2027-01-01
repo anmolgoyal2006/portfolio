@@ -9,27 +9,25 @@ interface AnimatedTextProps {
   style?: CSSProperties
 }
 
-function AnimatedChar({
-  char,
+function AnimatedWord({
+  word,
   progress,
   start,
   end,
 }: {
-  char: string
+  word: string
   progress: MotionValue<number>
   start: number
   end: number
 }) {
-  const opacity = useTransform(progress, [start, end], [0.15, 1])
-  const display = char === ' ' ? '\u00A0' : char
+  const opacity = useTransform(progress, [start, end], [0.28, 1])
 
   return (
-    <span style={{ position: 'relative', display: 'inline-block' }}>
-      <span style={{ opacity: 0 }}>{display}</span>
-      <motion.span style={{ opacity, position: 'absolute', left: 0, top: 0 }}>
-        {display}
-      </motion.span>
-    </span>
+    <motion.span
+      style={{ opacity, display: 'inline-block', marginRight: '0.28em' }}
+    >
+      {word}
+    </motion.span>
   )
 }
 
@@ -37,20 +35,20 @@ export default function AnimatedText({ text, className, style }: AnimatedTextPro
   const ref = useRef<HTMLParagraphElement>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start 0.85', 'end 0.15'],
+    offset: ['start 0.88', 'end 0.35'],
   })
-  const chars = text.split('')
-  const total = chars.length
+  const words = text.split(' ')
+  const total = words.length
 
   return (
     <p ref={ref} className={className} style={style}>
-      {chars.map((char, i) => (
-        <AnimatedChar
-          key={i}
-          char={char}
+      {words.map((word, i) => (
+        <AnimatedWord
+          key={`${word}-${i}`}
+          word={word}
           progress={scrollYProgress}
           start={i / total}
-          end={(i + 1) / total}
+          end={Math.min(1, (i + 1.4) / total)}
         />
       ))}
     </p>
