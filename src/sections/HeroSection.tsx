@@ -1,11 +1,10 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowDown, FileText, Code2, Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '../components/BrandIcons'
 import { PROFILE } from '../data/portfolioData'
 import { useTheme } from '../context/useTheme'
-
-const HeroScene = lazy(() => import('../three/HeroScene'))
+import HeroScene from '../three/HeroScene'
 
 const FIRST_LETTERS = [
   { char: 'A', color: '#7C3AED' },
@@ -30,6 +29,7 @@ interface HeroSectionProps {
 export default function HeroSection({ onOpenResume }: HeroSectionProps) {
   const { isDark } = useTheme()
   const [roleIdx, setRoleIdx] = useState(0)
+  const [sceneReady, setSceneReady] = useState(false)
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -73,9 +73,43 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
         <div className="relative w-full grid grid-cols-1 md:grid-cols-[1fr_minmax(250px,320px)_1fr] items-center gap-3 md:gap-2 min-h-[260px] sm:min-h-[300px] lg:min-h-[340px]">
           {/* Full-width 3D Mascot & Sunburst Canvas anchored to the exact center of the title row */}
           <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] h-[420px] sm:h-[470px] lg:h-[520px] z-0">
-            <Suspense fallback={null}>
-              <HeroScene />
-            </Suspense>
+            {/* Instant Frame-0 Sunburst + Mascot Silhouette — zero empty gap while WebGL boots */}
+            <div
+              className="absolute inset-0 flex items-center justify-center transition-opacity duration-300"
+              style={{ opacity: sceneReady ? 0 : 1 }}
+              aria-hidden="true"
+            >
+              <div
+                className="relative flex items-center justify-center w-[235px] h-[235px] sm:w-[264px] sm:h-[264px] lg:w-[292px] lg:h-[292px] rounded-full"
+                style={{ backgroundColor: '#FACC15' }}
+              >
+                <svg viewBox="0 0 120 140" className="w-[66%] h-[78%] drop-shadow-md">
+                  <rect x="57" y="8" width="6" height="16" rx="3" fill="#475569" />
+                  <circle cx="60" cy="7" r="6" fill="#F59E0B" />
+                  <rect x="26" y="22" width="68" height="50" rx="16" fill="#F1F5F9" />
+                  <rect x="34" y="31" width="52" height="32" rx="10" fill="#0B1120" />
+                  <rect x="44" y="40" width="9" height="13" rx="4.5" fill="#38BDF8" />
+                  <rect x="67" y="40" width="9" height="13" rx="4.5" fill="#38BDF8" />
+                  <circle cx="40" cy="56" r="2.5" fill="#F472B6" />
+                  <circle cx="80" cy="56" r="2.5" fill="#F472B6" />
+                  <rect x="52" y="72" width="16" height="8" rx="3" fill="#334155" />
+                  <rect x="36" y="78" width="48" height="40" rx="11" fill="#1E3A8A" />
+                  <circle cx="60" cy="98" r="8" fill="none" stroke="#38BDF8" strokeWidth="3" />
+                  <circle cx="60" cy="98" r="3" fill="#FDE047" />
+                  <rect x="22" y="82" width="12" height="28" rx="6" fill="#2563EB" transform="rotate(16 28 96)" />
+                  <rect x="86" y="68" width="12" height="28" rx="6" fill="#2563EB" transform="rotate(-38 92 82)" />
+                  <path d="M46 122 L74 122 L66 132 L54 132 Z" fill="#0F172A" />
+                  <ellipse cx="60" cy="134" rx="16" ry="3.5" fill="none" stroke="#38BDF8" strokeWidth="2.5" opacity="0.8" />
+                </svg>
+              </div>
+            </div>
+
+            <div
+              className="absolute inset-0 transition-opacity duration-300"
+              style={{ opacity: sceneReady ? 1 : 0 }}
+            >
+              <HeroScene onReady={() => setSceneReady(true)} />
+            </div>
           </div>
 
           {/* Left Word: ANMOL */}

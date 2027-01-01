@@ -28,10 +28,10 @@ function FloatingArtifacts() {
 
   return (
     <group>
-      {/* Orbital chrome ring around mascot (fits cleanly with wide camera) */}
+      {/* Orbital chrome ring around mascot */}
       <mesh ref={ringRef} position={[0, 0.2, -0.3]}>
-        <torusGeometry args={[2.05, 0.048, 16, 80]} />
-        <meshStandardMaterial color="#E2E8F0" metalness={0.95} roughness={0.14} />
+        <torusGeometry args={[2.05, 0.048, 12, 64]} />
+        <meshStandardMaterial color="#E2E8F0" metalness={0.92} roughness={0.14} />
       </mesh>
 
       {/* Violet floating octahedron */}
@@ -42,15 +42,17 @@ function FloatingArtifacts() {
         </mesh>
       </Float>
 
-      {/* Cyan glass cube */}
+      {/* Cyan glossy cube (no expensive multi-pass transmission shader) */}
       <Float speed={1.9} rotationIntensity={0.8} floatIntensity={0.5}>
         <RoundedBox args={[0.6, 0.6, 0.6]} radius={0.11} position={[3.3, 1.45, -1.0]}>
-          <meshPhysicalMaterial
+          <meshStandardMaterial
             color="#38BDF8"
             roughness={0.12}
-            metalness={0.2}
-            transmission={0.65}
-            thickness={0.6}
+            metalness={0.35}
+            emissive="#0284C7"
+            emissiveIntensity={0.28}
+            transparent
+            opacity={0.9}
           />
         </RoundedBox>
       </Float>
@@ -58,7 +60,7 @@ function FloatingArtifacts() {
       {/* Orange playful torus knot */}
       <Float speed={2.4} rotationIntensity={0.7} floatIntensity={0.55}>
         <mesh ref={knotRef} position={[3.15, -1.35, -0.8]}>
-          <torusKnotGeometry args={[0.26, 0.08, 64, 12]} />
+          <torusKnotGeometry args={[0.26, 0.08, 48, 10]} />
           <meshStandardMaterial color="#F97316" metalness={0.35} roughness={0.25} />
         </mesh>
       </Float>
@@ -66,7 +68,7 @@ function FloatingArtifacts() {
       {/* Emerald sphere */}
       <Float speed={2.0} rotationIntensity={0.4} floatIntensity={0.5}>
         <mesh position={[-3.15, -1.35, -0.8]}>
-          <sphereGeometry args={[0.27, 28, 28]} />
+          <sphereGeometry args={[0.27, 20, 20]} />
           <meshStandardMaterial color="#10B981" metalness={0.3} roughness={0.2} />
         </mesh>
       </Float>
@@ -103,14 +105,15 @@ function HeroFallback() {
       <div
         className="w-60 h-60 rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgba(250,204,21,0.5) 0%, rgba(245,158,11,0.2) 55%, transparent 72%)',
+          background: '#FACC15',
+          boxShadow: '0 0 60px rgba(250, 204, 21, 0.28)',
         }}
       />
     </div>
   )
 }
 
-export default function HeroScene() {
+export default function HeroScene({ onReady }: { onReady?: () => void }) {
   return (
     <CanvasErrorBoundary fallback={<HeroFallback />}>
       <Canvas
@@ -119,6 +122,11 @@ export default function HeroScene() {
         dpr={[1, 1.5]}
         eventSource={typeof document !== 'undefined' ? document.body : undefined}
         eventPrefix="client"
+        onCreated={() => {
+          if (onReady) {
+            requestAnimationFrame(() => requestAnimationFrame(onReady))
+          }
+        }}
         className="w-full h-full"
       >
         <ambientLight intensity={0.48} />
@@ -127,7 +135,8 @@ export default function HeroScene() {
         <pointLight position={[0, 1.2, 4]} intensity={12} color="#38BDF8" distance={14} />
         <pointLight position={[-3, -2, 3]} intensity={6} color="#8B5CF6" distance={12} />
 
-        <Environment resolution={128} environmentIntensity={0.8}>
+        {/* Bake PMREM once at compact resolution for fast first-frame startup */}
+        <Environment resolution={64} frames={1} environmentIntensity={0.8}>
           <Lightformer form="circle" intensity={2.4} position={[0, 4, 3]} scale={4} color="#FFFFFF" />
           <Lightformer form="rect" intensity={2} position={[-5, 2, -2]} scale={[6, 3, 1]} color="#818CF8" />
           <Lightformer form="rect" intensity={1.6} position={[5, -2, 2]} scale={[4, 2, 1]} color="#FDE047" />
@@ -135,7 +144,7 @@ export default function HeroScene() {
 
         {/* Big stylized sunburst disc centered behind the mascot */}
         <mesh position={[0, 0.12, -2.0]}>
-          <circleGeometry args={[2.0, 64]} />
+          <circleGeometry args={[2.0, 48]} />
           <meshBasicMaterial color="#FACC15" />
         </mesh>
 
